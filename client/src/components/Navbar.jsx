@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FiChevronDown, FiMenu, FiX, FiArrowRight } from 'react-icons/fi';
 import { BrandLogo } from './BrandLogo';
+import { MobileNavDrawer } from './MobileNavDrawer';
+import { CompactNavDropdown, ServicesMegaMenu } from './nav/DesktopDropdownMenus';
 import { HEADER_NAV } from '../data/navigation';
 
 export function Navbar() {
@@ -52,16 +54,23 @@ export function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Keep visible desktop bar clean & identical to hero image:
-  // Home | Services v | Products | Work | About | Contact | Get a Quote ->
   const servicesMenu = HEADER_NAV.find((n) => n.label === 'Services');
   const solutionsMenu = HEADER_NAV.find((n) => n.label === 'Solutions');
   const companyMenu = HEADER_NAV.find((n) => n.label === 'Company');
   const resourcesMenu = HEADER_NAV.find((n) => n.label === 'Resources');
+  const aboutDropdownItems = [
+    ...(companyMenu?.items.filter((i) => i.path !== '/contact') || []),
+    {
+      label: 'Industries We Serve',
+      path: '/industries',
+      desc: 'Mobility, food, retail, logistics & more',
+    },
+  ];
 
   return (
-    <header
-      ref={headerRef}
+    <>
+      <header
+        ref={headerRef}
       className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-xl shadow-sm border-b border-slate-200/80'
@@ -74,11 +83,10 @@ export function Navbar() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-6">
+      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
         <div className="flex h-15 sm:h-[72px] items-center justify-between gap-4">
           <BrandLogo variant="light" />
 
-          {/* Clean 6-item Desktop Nav matching exact reference */}
           <nav className="hidden lg:flex items-center gap-2 xl:gap-3" aria-label="Main navigation">
             <NavLink
               to="/"
@@ -93,7 +101,6 @@ export function Navbar() {
               Home
             </NavLink>
 
-            {/* Services + Solutions Mega Dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setOpenDropdown('Services')}
@@ -118,56 +125,12 @@ export function Navbar() {
                 />
               </button>
 
-              {openDropdown === 'Services' && (
-                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 w-[680px]">
-                  <div className="rounded-2xl bg-white p-4 shadow-xl border border-slate-100 ring-1 ring-black/5 grid grid-cols-2 gap-4">
-                    <div>
-                      <p className="px-2.5 pb-2 text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
-                        Services
-                      </p>
-                      <div className="space-y-1">
-                        {servicesMenu?.items.map((sub) => (
-                          <NavLink
-                            key={sub.path}
-                            to={sub.path}
-                            className={({ isActive }) =>
-                              `block rounded-xl px-2.5 py-2 text-sm font-medium transition-colors ${
-                                isActive
-                                  ? 'bg-[#EFEAFF] text-[#6D28D9]'
-                                  : 'text-slate-800 hover:bg-[#FAF8FF]'
-                              }`
-                            }
-                          >
-                            {sub.label}
-                          </NavLink>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="border-l border-slate-100 pl-4">
-                      <p className="px-2.5 pb-2 text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
-                        Solutions
-                      </p>
-                      <div className="space-y-1">
-                        {solutionsMenu?.items.map((sub) => (
-                          <NavLink
-                            key={sub.path}
-                            to={sub.path}
-                            className={({ isActive }) =>
-                              `block rounded-xl px-2.5 py-2 text-sm font-medium transition-colors ${
-                                isActive
-                                  ? 'bg-[#EFEAFF] text-[#6D28D9]'
-                                  : 'text-slate-800 hover:bg-[#FAF8FF]'
-                              }`
-                            }
-                          >
-                            {sub.label}
-                          </NavLink>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
+              <ServicesMegaMenu
+                isOpen={openDropdown === 'Services'}
+                services={servicesMenu?.items}
+                solutions={solutionsMenu?.items}
+                onClose={() => setOpenDropdown(null)}
+              />
             </div>
 
             <NavLink
@@ -183,7 +146,6 @@ export function Navbar() {
               Products
             </NavLink>
 
-            {/* Work (Portfolio, Case Studies, Blog, FAQs) */}
             <div
               className="relative"
               onMouseEnter={() => setOpenDropdown('Work')}
@@ -192,7 +154,7 @@ export function Navbar() {
               <NavLink
                 to="/portfolio"
                 className={({ isActive }) =>
-                  `px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
+                  `inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                     isActive ||
                     location.pathname.startsWith('/case-studies') ||
                     location.pathname.startsWith('/blog') ||
@@ -203,31 +165,20 @@ export function Navbar() {
                 }
               >
                 Work
+                <FiChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    openDropdown === 'Work' ? 'rotate-180' : ''
+                  }`}
+                />
               </NavLink>
-              {openDropdown === 'Work' && (
-                <div className="absolute left-0 top-full pt-2 z-50 w-56">
-                  <div className="rounded-2xl bg-white p-2 shadow-xl border border-slate-100 ring-1 ring-black/5 space-y-1">
-                    {resourcesMenu?.items.map((sub) => (
-                      <NavLink
-                        key={sub.path}
-                        to={sub.path}
-                        className={({ isActive }) =>
-                          `block rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                            isActive
-                              ? 'bg-[#EFEAFF] text-[#6D28D9]'
-                              : 'text-slate-800 hover:bg-[#FAF8FF]'
-                          }`
-                        }
-                      >
-                        {sub.label}
-                      </NavLink>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <CompactNavDropdown
+                isOpen={openDropdown === 'Work'}
+                title="Work & Resources"
+                items={resourcesMenu?.items}
+                onClose={() => setOpenDropdown(null)}
+              />
             </div>
 
-            {/* About (About Us, Our Team, Careers, Industries) */}
             <div
               className="relative"
               onMouseEnter={() => setOpenDropdown('About')}
@@ -236,7 +187,7 @@ export function Navbar() {
               <NavLink
                 to="/about"
                 className={({ isActive }) =>
-                  `px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
+                  `inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                     isActive ||
                     location.pathname.startsWith('/team') ||
                     location.pathname.startsWith('/careers') ||
@@ -247,42 +198,18 @@ export function Navbar() {
                 }
               >
                 About
+                <FiChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    openDropdown === 'About' ? 'rotate-180' : ''
+                  }`}
+                />
               </NavLink>
-              {openDropdown === 'About' && (
-                <div className="absolute left-0 top-full pt-2 z-50 w-56">
-                  <div className="rounded-2xl bg-white p-2 shadow-xl border border-slate-100 ring-1 ring-black/5 space-y-1">
-                    {companyMenu?.items
-                      .filter((i) => i.path !== '/contact')
-                      .map((sub) => (
-                        <NavLink
-                          key={sub.path}
-                          to={sub.path}
-                          className={({ isActive }) =>
-                            `block rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                              isActive
-                                ? 'bg-[#EFEAFF] text-[#6D28D9]'
-                                : 'text-slate-800 hover:bg-[#FAF8FF]'
-                            }`
-                          }
-                        >
-                          {sub.label}
-                        </NavLink>
-                      ))}
-                    <NavLink
-                      to="/industries"
-                      className={({ isActive }) =>
-                        `block rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-                          isActive
-                            ? 'bg-[#EFEAFF] text-[#6D28D9]'
-                            : 'text-slate-800 hover:bg-[#FAF8FF]'
-                        }`
-                      }
-                    >
-                      Industries We Serve
-                    </NavLink>
-                  </div>
-                </div>
-              )}
+              <CompactNavDropdown
+                isOpen={openDropdown === 'About'}
+                title="Company & Sectors"
+                items={aboutDropdownItems}
+                onClose={() => setOpenDropdown(null)}
+              />
             </div>
 
             <NavLink
@@ -299,7 +226,6 @@ export function Navbar() {
             </NavLink>
           </nav>
 
-          {/* Right CTA matching exact reference */}
           <div className="hidden lg:flex items-center">
             <Link
               to="/start-a-project"
@@ -310,96 +236,34 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Hamburger */}
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="lg:hidden relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 active:scale-95 transition-all cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+            <FiMenu
+              className={`w-6 h-6 absolute transition-all duration-300 ease-out ${
+                mobileOpen ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'
+              }`}
+            />
+            <FiX
+              className={`w-6 h-6 absolute transition-all duration-300 ease-out ${
+                mobileOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'
+              }`}
+            />
           </button>
         </div>
       </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-100 bg-white max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg">
-          <div className="px-3 py-3 space-y-1">
-            {HEADER_NAV.map((item) => {
-              if (item.type === 'link') {
-                return (
-                  <NavLink
-                    key={item.label}
-                    to={item.path}
-                    className={({ isActive }) =>
-                      `block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-[#EFEAFF] text-[#6D28D9] font-semibold'
-                          : 'text-slate-800 hover:bg-slate-50'
-                      }`
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                );
-              }
-
-              const isExpanded = mobileExpanded === item.label;
-              return (
-                <div key={item.label} className="rounded-xl overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setMobileExpanded(isExpanded ? null : item.label)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-50 cursor-pointer"
-                  >
-                    <span>{item.label}</span>
-                    <FiChevronDown
-                      className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
-                    />
-                  </button>
-                  {isExpanded && (
-                    <div className="bg-[#FAF8FF] px-3 py-1.5 space-y-1">
-                      {item.items.map((sub) => (
-                        <NavLink
-                          key={sub.path}
-                          to={sub.path}
-                          className={({ isActive }) =>
-                            `block px-3 py-2 rounded-lg text-xs sm:text-sm transition-colors ${
-                              isActive
-                                ? 'bg-[#EFEAFF] text-[#6D28D9] font-semibold'
-                                : 'text-slate-700 hover:text-[#6D28D9]'
-                            }`
-                          }
-                        >
-                          {sub.label}
-                        </NavLink>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            <div className="pt-3 mt-3 border-t border-slate-100 flex flex-col gap-2">
-              <Link
-                to="/request-demo"
-                className="w-full text-center rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
-              >
-                Request a Demo
-              </Link>
-              <Link
-                to="/start-a-project"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5B21B6] to-[#7C3AED] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#6D28D9]/25"
-              >
-                Get a Quote
-                <FiArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
     </header>
+
+    <MobileNavDrawer
+      isOpen={mobileOpen}
+      onClose={() => setMobileOpen(false)}
+      expandedLabel={mobileExpanded}
+      onToggleExpand={setMobileExpanded}
+    />
+    </>
   );
 }

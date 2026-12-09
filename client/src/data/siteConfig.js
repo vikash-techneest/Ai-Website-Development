@@ -17,6 +17,8 @@ export const SITE_CONFIG = {
     phone: '[ADD OFFICIAL PHONE]',
     whatsapp: '[ADD WHATSAPP LINK]',
     address: '[ADD APPROVED ADDRESS]',
+    mapQuery: 'India',
+    officeHours: 'Mon – Sat, 10:00 AM – 7:00 PM IST',
   },
   social: {
     linkedin: '#linkedin',

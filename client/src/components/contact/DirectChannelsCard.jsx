@@ -3,8 +3,8 @@ import { SITE_CONFIG } from '../../data/siteConfig';
 
 export function DirectChannelsCard() {
   return (
-    <div className="lg:col-span-5 space-y-6" data-aos="fade-up" data-aos-delay="100">
-      <div className="rounded-3xl bg-[#F8F7FF] p-7 border border-slate-200/70">
+    <div className="lg:col-span-5 space-y-5" data-aos="fade-up" data-aos-delay="100">
+      <div className="rounded-2xl sm:rounded-3xl bg-[#F8F7FF] p-5 sm:p-7 border border-slate-200/70">
         <h3 className="text-lg font-bold text-[#0B0F19]">Project Enquiries</h3>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
           Looking to build a website, mobile app, custom software or business platform?
@@ -12,7 +12,7 @@ export function DirectChannelsCard() {
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#F8F7FF] p-7 border border-slate-200/70">
+      <div className="rounded-2xl sm:rounded-3xl bg-[#F8F7FF] p-5 sm:p-7 border border-slate-200/70">
         <h3 className="text-lg font-bold text-[#0B0F19]">Product Enquiries</h3>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed">
           Interested in a ready-made Codivox product? Choose Product Demo and tell us which
@@ -20,7 +20,7 @@ export function DirectChannelsCard() {
         </p>
       </div>
 
-      <div className="rounded-3xl bg-[#0B0F19] text-white p-7 space-y-4">
+      <div className="rounded-2xl sm:rounded-3xl bg-[#0B0F19] text-white p-5 sm:p-7 space-y-4">
         <h3 className="text-lg font-bold">Contact Details</h3>
         <div className="flex items-start gap-3 text-sm text-slate-300">
           <FiMail className="w-4 h-4 text-cyan-400 shrink-0 mt-1" />

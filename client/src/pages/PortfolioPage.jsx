@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiFolder, FiLayers } from 'react-icons/fi';
+import { FiArrowRight, FiFolder } from 'react-icons/fi';
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '../data/resourcesData';
+import { PORTFOLIO_IMAGES } from '../data/mediaMap';
 import { PageHero } from '../components/PageHero';
 import { FinalCTA } from '../components/FinalCTA';
 
@@ -21,11 +22,13 @@ export function PortfolioPage() {
         heading="Our Work. Built Around Real Business Needs."
         description="Explore selected digital projects, products and experiences created by Codivox."
         breadcrumbs={[{ label: 'Resources' }, { label: 'Portfolio' }]}
+        image="/images/portfolio-showcase.jpg"
+        imageAlt="Codivox multi-device portfolio showcase"
       />
 
-      <section className="py-8 sm:py-14 bg-white">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-6">
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+      <section className="py-6 sm:py-9 bg-white">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {PORTFOLIO_CATEGORIES.map((cat) => (
               <button
                 key={cat}
@@ -34,7 +37,7 @@ export function PortfolioPage() {
                   setSelectedCategory(cat);
                   setActiveProject(null);
                 }}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-codivox-gradient text-white shadow-md shadow-[#6D28D9]/20'
                     : 'bg-[#F8F7FF] text-slate-700 hover:bg-slate-100 border border-slate-200/80'
@@ -46,32 +49,34 @@ export function PortfolioPage() {
           </div>
 
           {filteredProjects.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
               {filteredProjects.map((project, idx) => (
                 <div
                   key={project.slug}
                   data-aos="fade-up"
                   data-aos-delay={idx * 80}
-                  className="rounded-3xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all"
+                  className="group rounded-2xl sm:rounded-3xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all"
                 >
                   <div>
-                    <div className="h-44 bg-gradient-to-br from-[#F8F7FF] via-[#EEF2FF] to-[#E0F2FE] flex flex-col items-center justify-center p-6 border-b border-slate-100">
-                      <FiLayers className="w-8 h-8 text-[#6D28D9] mb-2" />
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#6D28D9] shadow-sm">
+                    <div className="relative h-48 overflow-hidden bg-[#FAF8FF] border-b border-slate-100">
+                      <img
+                        src={PORTFOLIO_IMAGES[project.slug] || '/images/portfolio-showcase.jpg'}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#6D28D9] shadow-sm">
                         {project.category}
                       </span>
                     </div>
-                    <div className="p-6">
+                    <div className="p-5 sm:p-6">
                       <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
                         {project.status}
                       </span>
                       <h2 className="mt-1.5 text-lg font-bold text-[#0B0F19]">{project.title}</h2>
-                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                        {project.shortDescription}
-                      </p>
+                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">{project.shortDescription}</p>
                     </div>
                   </div>
-                  <div className="px-6 pb-6 flex items-center justify-between gap-2">
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setActiveProject(project)}
@@ -102,15 +107,13 @@ export function PortfolioPage() {
           )}
 
           {activeProject && (
-            <div className="mt-10 rounded-3xl bg-[#F8F7FF] border border-[#7C3AED]/25 p-7 sm:p-10">
+            <div className="mt-8 rounded-3xl bg-[#F8F7FF] border border-[#7C3AED]/25 p-5 sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#6D28D9]">
                     {activeProject.category}
                   </span>
-                  <h3 className="text-2xl font-extrabold text-[#0B0F19] mt-1">
-                    {activeProject.title}
-                  </h3>
+                  <h3 className="text-2xl font-extrabold text-[#0B0F19] mt-1">{activeProject.title}</h3>
                 </div>
                 <button
                   type="button"
@@ -120,7 +123,7 @@ export function PortfolioPage() {
                   Close Details
                 </button>
               </div>
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700">
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-700">
                 <div>
                   <h4 className="font-bold text-[#0B0F19]">Project Overview</h4>
                   <p className="mt-1 leading-relaxed">{activeProject.overview}</p>
@@ -134,7 +137,7 @@ export function PortfolioPage() {
                   <p className="mt-1 leading-relaxed">{activeProject.challenge}</p>
                 </div>
                 <div>
-                  <h4 className="font-bold text-[#0B0F19]">Work Delivered & Outcome</h4>
+                  <h4 className="font-bold text-[#0B0F19]">Work Delivered &amp; Outcome</h4>
                   <p className="mt-1 leading-relaxed">
                     {activeProject.workDelivered} — {activeProject.outcome}
                   </p>

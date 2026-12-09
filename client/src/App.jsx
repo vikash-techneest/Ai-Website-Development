@@ -34,10 +34,10 @@ function ScrollToTopAndAOS() {
 
   useEffect(() => {
     AOS.init({
-      duration: 750,
+      duration: 650,
       easing: 'ease-out-cubic',
       once: true,
-      offset: 24,
+      offset: 16,
     });
   }, []);
 

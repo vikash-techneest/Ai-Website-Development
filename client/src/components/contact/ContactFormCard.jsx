@@ -28,17 +28,15 @@ export function ContactFormCard() {
   return (
     <div
       data-aos="fade-up"
-      className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm"
+      className="lg:col-span-7 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm"
     >
       <h2 className="text-2xl font-extrabold text-[#0B0F19]">Send Us an Enquiry</h2>
       <p className="mt-1.5 text-sm text-slate-600">Tell Us About Your Requirement.</p>
 
-      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Full Name *
-            </label>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">Full Name *</label>
             <input
               required
               type="text"
@@ -50,9 +48,7 @@ export function ContactFormCard() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Business Email *
-            </label>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">Business Email *</label>
             <input
               required
               type="email"
@@ -65,11 +61,9 @@ export function ContactFormCard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Phone / WhatsApp
-            </label>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">Phone / WhatsApp</label>
             <input
               type="tel"
               name="phone"
@@ -80,9 +74,7 @@ export function ContactFormCard() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Company Name
-            </label>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">Company Name</label>
             <input
               type="text"
               name="companyName"
@@ -94,11 +86,9 @@ export function ContactFormCard() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Country *
-            </label>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">Country *</label>
             <input
               required
               type="text"
@@ -110,9 +100,7 @@ export function ContactFormCard() {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-              Enquiry Type
-            </label>
+            <label className="block text-sm font-semibold text-slate-800 mb-1.5">Enquiry Type</label>
             <select
               name="enquiryType"
               value={formData.enquiryType}
@@ -120,18 +108,14 @@ export function ContactFormCard() {
               className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm bg-white focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 outline-none"
             >
               {ENQUIRY_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
+                <option key={type} value={type}>{type}</option>
               ))}
             </select>
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-            Interested Service or Product
-          </label>
+          <label className="block text-sm font-semibold text-slate-800 mb-1.5">Interested Service or Product</label>
           <input
             type="text"
             name="interestedIn"
@@ -143,9 +127,7 @@ export function ContactFormCard() {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-slate-800 mb-1.5">
-            Project Details *
-          </label>
+          <label className="block text-sm font-semibold text-slate-800 mb-1.5">Project Details *</label>
           <textarea
             required
             rows={4}

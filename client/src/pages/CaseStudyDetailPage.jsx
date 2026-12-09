@@ -19,10 +19,9 @@ export function CaseStudyDetailPage() {
         eyebrow={`${cs.industry} • ${cs.solutionCategory}`}
         heading={cs.title}
         description={cs.summary}
-        breadcrumbs={[
-          { label: 'Case Studies', path: '/case-studies' },
-          { label: cs.title },
-        ]}
+        breadcrumbs={[{ label: 'Case Studies', path: '/case-studies' }, { label: cs.title }]}
+        image="/images/work-commerce-portal.jpg"
+        imageAlt={cs.title}
       />
 
       <section className="py-8 sm:py-14 bg-white">
@@ -32,12 +31,12 @@ export function CaseStudyDetailPage() {
             <p className="mt-3 text-slate-600 leading-relaxed">{cs.overview}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div data-aos="fade-up" className="rounded-2xl bg-[#F8F7FF] p-6 border border-slate-200/70">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <div data-aos="fade-up" className="rounded-2xl bg-[#F8F7FF] p-5 sm:p-6 border border-slate-200/70">
               <h3 className="text-lg font-bold text-[#0B0F19]">Business Challenge</h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{cs.challenge}</p>
             </div>
-            <div data-aos="fade-up" data-aos-delay="100" className="rounded-2xl bg-[#F8F7FF] p-6 border border-slate-200/70">
+            <div data-aos="fade-up" data-aos-delay="100" className="rounded-2xl bg-[#F8F7FF] p-5 sm:p-6 border border-slate-200/70">
               <h3 className="text-lg font-bold text-[#0B0F19]">Objectives</h3>
               <ul className="mt-2 space-y-2 text-sm text-slate-600">
                 {cs.objectives.map((obj) => (
@@ -67,12 +66,12 @@ export function CaseStudyDetailPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-200 p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-2xl border border-slate-200 p-5 sm:p-6">
               <h3 className="font-bold text-[#0B0F19]">Technology Used</h3>
               <p className="mt-2 text-sm text-slate-600">{cs.technologyUsed}</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 p-6">
+            <div className="rounded-2xl border border-slate-200 p-5 sm:p-6">
               <h3 className="font-bold text-[#0B0F19]">Results</h3>
               <p className="mt-2 text-sm text-slate-600">{cs.results}</p>
             </div>
@@ -82,11 +81,7 @@ export function CaseStudyDetailPage() {
             <h3 className="font-bold text-[#0B0F19] mb-3">Related Services</h3>
             <div className="flex flex-wrap gap-2">
               {cs.relatedServices.map((srv) => (
-                <Link
-                  key={srv}
-                  to="/services/web-development"
-                  className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F8F7FF] text-[#6D28D9] border border-[#7C3AED]/20"
-                >
+                <Link key={srv} to="/services/web-development" className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#F8F7FF] text-[#6D28D9] border border-[#7C3AED]/20">
                   {srv}
                 </Link>
               ))}

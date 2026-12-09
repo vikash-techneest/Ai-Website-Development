@@ -16,10 +16,7 @@ export function ThankYouPage() {
           and get in touch using your provided contact details.
         </p>
         <div className="mt-8">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 rounded-full bg-codivox-gradient px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-[#6D28D9]/25 hover:opacity-95 transition-all"
-          >
+          <Link to="/" className="inline-flex items-center gap-2 rounded-full bg-codivox-gradient px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-[#6D28D9]/25 hover:opacity-95 transition-all">
             <FiArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>

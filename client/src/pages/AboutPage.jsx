@@ -13,6 +13,8 @@ export function AboutPage() {
         heading={ABOUT_DATA.heading}
         description={ABOUT_DATA.description}
         breadcrumbs={[{ label: 'Company' }, { label: 'About Us' }]}
+        image="/images/about-team.jpg"
+        imageAlt="Codivox team collaborating in studio"
       />
       <AboutOverviewSection />
       <AboutMissionSection />

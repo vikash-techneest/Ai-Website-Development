@@ -22,11 +22,7 @@ export function LegalPage({ pageKey }) {
       <section className="py-8 sm:py-14 bg-white">
         <div className="mx-auto max-w-4xl px-3 sm:px-5 lg:px-6 space-y-5 sm:space-y-6">
           {page.sections.map((sec, idx) => (
-            <div
-              key={sec.title}
-              data-aos="fade-up"
-              className="rounded-2xl border border-slate-200/80 bg-[#F8F7FF]/40 p-6 sm:p-8"
-            >
+            <div key={sec.title} data-aos="fade-up" className="rounded-2xl border border-slate-200/80 bg-[#F8F7FF]/40 p-5 sm:p-7">
               <h2 className="text-xl font-bold text-[#0B0F19]">
                 {idx + 1}. {sec.title}
               </h2>

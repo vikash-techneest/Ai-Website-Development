@@ -4,6 +4,7 @@ import { SERVICES_DATA } from '../data/servicesData';
 import { PageHero } from '../components/PageHero';
 import { FinalCTA } from '../components/FinalCTA';
 import { getServiceIcon } from '../data/iconMap';
+import { SERVICE_IMAGES } from '../data/mediaMap';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ServiceDetailPage() {
@@ -25,17 +26,19 @@ export function ServiceDetailPage() {
         breadcrumbs={[{ label: 'Services' }, { label: service.eyebrow }]}
         primaryBtn={{ label: service.finalCta.ctaLabel, path: '/start-a-project' }}
         secondaryBtn={{ label: 'Contact Team', path: '/contact' }}
+        image={SERVICE_IMAGES[slug] || '/images/service-development.jpg'}
+        imageAlt={service.eyebrow}
       />
 
-      <section className="py-8 sm:py-14 bg-white">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <section className="py-6 sm:py-9 bg-white">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
             {service.capabilities.map((cap, idx) => (
               <div
                 key={cap.title}
                 data-aos="fade-up"
-                data-aos-delay={(idx % 3) * 80}
-                className="rounded-2xl border border-slate-200/80 bg-[#F8F7FF]/50 p-4 sm:p-6 hover:bg-white hover:border-[#7C3AED]/40 hover:shadow-lg transition-all"
+                data-aos-delay={(idx % 3) * 70}
+                className="group rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#FAF8FF]/70 via-white to-white p-4 sm:p-5 hover:-translate-y-1 hover:bg-white hover:border-[#7C3AED]/45 hover:shadow-[0_14px_32px_-12px_rgba(109,40,217,0.2)] transition-all duration-300"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-11 h-11 rounded-xl bg-codivox-gradient text-white flex items-center justify-center shadow-md shadow-[#6D28D9]/20">
@@ -53,7 +56,7 @@ export function ServiceDetailPage() {
 
           <div
             data-aos="fade-up"
-            className="mt-12 rounded-3xl bg-[#0B0F19] text-white p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            className="mt-10 rounded-3xl bg-[#0B0F19] text-white p-6 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
             <div>
               <h3 className="text-lg sm:text-xl font-bold">

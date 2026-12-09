@@ -4,6 +4,7 @@ import { INDUSTRIES_DATA } from '../data/resourcesData';
 import { PageHero } from '../components/PageHero';
 import { FinalCTA } from '../components/FinalCTA';
 import { getIndustryIcon } from '../data/iconMap';
+import { INDUSTRY_IMAGES } from '../data/mediaMap';
 
 export function IndustriesPage() {
   return (
@@ -13,35 +14,48 @@ export function IndustriesPage() {
         heading="Technology for the Businesses Shaping Tomorrow."
         description="Different industries face different challenges. Codivox helps organisations create digital products and workflows shaped around their customers, teams and operations."
         breadcrumbs={[{ label: 'Industries' }]}
+        image="/images/ind-startups.jpg"
+        imageAlt="Industries served by Codivox"
       />
 
-      <section className="py-8 sm:py-14 bg-white">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <section className="py-6 sm:py-9 bg-white">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {INDUSTRIES_DATA.map((ind, idx) => {
               const Icon = getIndustryIcon(ind.title);
+              const imgSrc = INDUSTRY_IMAGES[ind.title] || '/images/portfolio-showcase.jpg';
               return (
                 <div
                   key={ind.title}
-                  data-aos="fade-up"
-                  data-aos-delay={(idx % 4) * 70}
-                  className="rounded-2xl border border-slate-200/80 bg-[#F8F7FF]/50 p-6 flex flex-col justify-between hover:bg-white hover:border-[#7C3AED]/40 hover:shadow-lg transition-all"
+                  data-aos="zoom-in-up"
+                  data-aos-delay={(idx % 4) * 60}
+                  className="group rounded-2xl border border-slate-200/80 bg-white overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:border-[#7C3AED]/45 hover:shadow-[0_14px_32px_-12px_rgba(109,40,217,0.2)] transition-all duration-300"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-2xl bg-codivox-gradient text-white flex items-center justify-center mb-4 shadow-md shadow-[#6D28D9]/20">
-                      <Icon className="w-5 h-5" />
+                    <div className="relative h-32 overflow-hidden bg-[#FAF8FF]">
+                      <img
+                        src={imgSrc}
+                        alt={ind.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/40 via-transparent to-transparent" />
+                      <div className="absolute bottom-2.5 left-3.5 w-10 h-10 rounded-xl bg-codivox-gradient text-white flex items-center justify-center shadow-md">
+                        <Icon className="w-5 h-5" />
+                      </div>
                     </div>
-                    <h2 className="text-lg font-bold text-[#0B0F19]">{ind.title}</h2>
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                      {ind.description}
-                    </p>
+                    <div className="p-4 sm:p-5">
+                      <h2 className="text-lg font-bold text-[#0B0F19]">{ind.title}</h2>
+                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">{ind.description}</p>
+                    </div>
                   </div>
-                  <Link
-                    to={ind.relatedPath}
-                    className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] hover:gap-2.5 transition-all"
-                  >
-                    Explore Solution <FiArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5">
+                    <Link
+                      to={ind.relatedPath}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] hover:gap-2.5 transition-all"
+                    >
+                      Explore Solution <FiArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               );
             })}

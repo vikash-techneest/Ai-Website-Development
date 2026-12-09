@@ -23,9 +23,8 @@ export function Footer() {
 
   return (
     <footer className="bg-[#0B0F19] text-slate-300 border-t border-slate-800">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-6 py-8 sm:py-12">
+      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-1 gap-7 lg:gap-10 lg:grid-cols-12">
-          {/* Brand + Contact + Social */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex flex-col items-start gap-2.5">
               <BrandLogo variant="dark" />
@@ -37,7 +36,6 @@ export function Footer() {
               </p>
             </div>
 
-            {/* Social Links */}
             <div className="flex items-center gap-2.5 pt-1">
               {socialLinks.map((item) => {
                 const SocialIcon = item.Icon;
@@ -55,7 +53,6 @@ export function Footer() {
               })}
             </div>
 
-            {/* Compact Contact Card */}
             <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 sm:p-4 space-y-2 text-xs sm:text-sm text-slate-300">
               <div className="flex items-start gap-2.5">
                 <FiMail className="w-4 h-4 text-[#A855F7] shrink-0 mt-0.5" />
@@ -72,7 +69,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Mobile Accordion Navigation (< 640px) */}
           <div className="sm:hidden divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
             {FOOTER_COLUMNS.map((col) => {
               const isOpen = openSection === col.title;
@@ -110,7 +106,6 @@ export function Footer() {
             })}
           </div>
 
-          {/* Tablet & Desktop Multi-Column Navigation (>= 640px) */}
           <div className="hidden sm:grid lg:col-span-8 sm:grid-cols-3 md:grid-cols-5 gap-6 lg:gap-6">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
@@ -134,7 +129,6 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Legal */}
         <div className="mt-8 sm:mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-slate-400">
           <p>
             © {SITE_CONFIG.currentYear} {SITE_CONFIG.companyLegalName} All Rights Reserved.

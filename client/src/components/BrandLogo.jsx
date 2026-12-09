@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 
-export function BrandLogo({ variant = 'light', className = '' }) {
+export function BrandLogo({ variant = 'light', className = '', onClick }) {
   const isDarkBg = variant === 'dark';
 
   return (
     <Link
       to="/"
+      onClick={onClick}
       className={`inline-flex items-center group focus:outline-none shrink-0 ${className}`}
       aria-label="Codivox Innovations Home"
     >

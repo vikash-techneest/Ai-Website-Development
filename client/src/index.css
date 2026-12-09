@@ -51,7 +51,6 @@
   }
 }
 
-/* Codivox Brand Gradients & Tech Grid Utilities */
 .bg-codivox-gradient {
   background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #0EA5E9 100%);
 }
@@ -93,4 +92,24 @@
 
 .animate-float-delayed {
   animation: floatDelayed 6s ease-in-out infinite;
+}
+
+@keyframes marqueeX {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-x {
+  animation: marqueeX 24s linear infinite;
+}
+
+.animate-marquee-x:hover,
+.animate-marquee-x:active {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-x {
+    animation: none;
+  }
 }

@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiLayers } from 'react-icons/fi';
+import { FiArrowRight, FiCheck } from 'react-icons/fi';
 import { HOME_DATA } from '../../data/homeData';
 import { PRODUCTS_LIST } from '../../data/productsData';
+import { PRODUCT_IMAGES } from '../../data/mediaMap';
 import { SectionHeading } from '../SectionHeading';
 
 export function ProductsSection() {
   return (
-    <section className="py-8 sm:py-14 bg-[#F8F7FF] relative overflow-hidden">
+    <section className="py-5 sm:py-8 bg-[#F8F7FF] relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-codivox-mesh opacity-70" aria-hidden="true" />
-      <div className="relative mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+      <div className="relative mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-5">
           <SectionHeading
             eyebrow="Products"
             heading={HOME_DATA.productsSection.heading}
@@ -18,50 +19,68 @@ export function ProductsSection() {
           />
           <Link
             to="/products"
-            className="shrink-0 inline-flex items-center gap-2 rounded-full bg-codivox-gradient px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#6D28D9]/25 hover:opacity-95 transition-all self-start md:self-auto"
+            data-aos="fade-up"
+            className="shrink-0 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-gradient-to-r from-[#5B21B6] to-[#7C3AED] px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white shadow-md shadow-[#6D28D9]/25 hover:opacity-95 hover:-translate-y-0.5 transition-all self-start md:self-auto"
           >
             {HOME_DATA.productsSection.buttonLabel}
             <FiArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="mt-7 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div className="mt-4 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
           {PRODUCTS_LIST.map((product, idx) => (
             <div
               key={product.slug}
-              data-aos="fade-up"
-              data-aos-delay={idx * 90}
-              className="rounded-2xl bg-white border border-slate-200/80 p-4 sm:p-6 flex flex-col justify-between shadow-sm hover:border-[#7C3AED]/40 hover:shadow-xl transition-all"
+              data-aos="zoom-in-up"
+              data-aos-delay={idx * 70}
+              className={`group rounded-2xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between shadow-sm hover:-translate-y-1 hover:border-[#7C3AED]/45 hover:shadow-[0_16px_36px_-14px_rgba(109,40,217,0.22)] transition-all duration-300 ${
+                idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''
+              }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3.5">
-                  <span className="text-xs font-bold text-[#6D28D9] uppercase tracking-wider">
+                <div className="relative h-36 sm:h-40 overflow-hidden bg-[#FAF8FF]">
+                  <img
+                    src={PRODUCT_IMAGES[product.slug] || '/images/portfolio-showcase.jpg'}
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/35 via-transparent to-transparent" />
+                  <span className="absolute top-2.5 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-sm text-[#6D28D9] shadow-sm">
                     {product.category}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#7C3AED]/10 text-[#6D28D9] border border-[#7C3AED]/20">
+                  <span className="absolute top-2.5 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#0B0F19]/85 text-cyan-300 backdrop-blur-sm">
                     {product.availability}
                   </span>
                 </div>
-                <div className="rounded-xl bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#0B0F19] h-32 sm:h-36 flex flex-col items-center justify-center p-4 text-center mb-4">
-                  <FiLayers className="w-8 h-8 text-cyan-400 mb-2" />
-                  <span className="text-xs text-slate-300">Product Preview Screenshot</span>
+
+                <div className="p-3.5 sm:p-5">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0B0F19] group-hover:text-[#6D28D9] transition-colors">
+                    {product.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {product.shortDescription}
+                  </p>
+                  <ul className="mt-3 space-y-1">
+                    {product.keyFeatures.map((feat) => (
+                      <li key={feat} className="flex items-center gap-2 text-xs text-slate-700">
+                        <FiCheck className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-lg font-bold text-[#0B0F19]">{product.name}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {product.shortDescription}
-                </p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
+              <div className="px-3.5 sm:px-5 pb-3.5 sm:pb-4 pt-2.5 border-t border-slate-100 bg-gradient-to-r from-white to-[#FAF8FF]/70 flex flex-wrap items-center justify-between gap-2.5">
                 <Link
                   to={`/products/${product.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#6D28D9] hover:gap-2.5 transition-all"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 py-1.5 text-xs sm:text-sm font-bold text-[#6D28D9] hover:gap-2.5 transition-all"
                 >
-                  View Product <FiArrowRight className="w-4 h-4" />
+                  View Product <FiArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   to="/request-demo"
-                  className="ml-auto text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#F8F7FF] border border-[#7C3AED]/20 hover:bg-[#7C3AED]/10 text-[#6D28D9] transition-colors"
+                  className="inline-flex min-h-[38px] items-center justify-center text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#EFEAFF] hover:bg-codivox-gradient hover:text-white text-[#6D28D9] transition-all"
                 >
                   Request Demo
                 </Link>

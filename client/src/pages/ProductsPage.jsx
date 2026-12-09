@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiCheck, FiLayers, FiPackage } from 'react-icons/fi';
+import { FiArrowRight, FiCheck, FiPackage } from 'react-icons/fi';
 import { PRODUCT_CATEGORIES, PRODUCTS_LIST } from '../data/productsData';
+import { PRODUCT_IMAGES } from '../data/mediaMap';
 import { PageHero } from '../components/PageHero';
 import { FinalCTA } from '../components/FinalCTA';
 import { SectionHeading } from '../components/SectionHeading';
@@ -23,22 +24,24 @@ export function ProductsPage() {
         breadcrumbs={[{ label: 'Products' }]}
         primaryBtn={{ label: 'Request a Demo', path: '/request-demo' }}
         secondaryBtn={{ label: 'Product Support', path: '/product-support' }}
+        image="/images/twoways-products.jpg"
+        imageAlt="Codivox ready-made software products"
       />
 
-      <section className="py-8 sm:py-14 bg-white">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-6">
+      <section className="py-6 sm:py-9 bg-white">
+        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
           <SectionHeading
             heading="Explore Our Products."
             description="Browse products by business need and product category. Categories may include Mobility, Food & Delivery, Commerce, Workforce Management and Customer Management."
           />
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             {PRODUCT_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-codivox-gradient text-white shadow-md shadow-[#6D28D9]/20'
                     : 'bg-[#F8F7FF] text-slate-700 hover:bg-slate-100 border border-slate-200/80'
@@ -50,47 +53,47 @@ export function ProductsPage() {
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {filteredProducts.map((product, idx) => (
                 <div
                   key={product.slug}
-                  data-aos="fade-up"
+                  data-aos="zoom-in-up"
                   data-aos-delay={(idx % 3) * 80}
-                  className="rounded-3xl border border-slate-200 bg-white p-6 flex flex-col justify-between hover:border-[#7C3AED]/40 hover:shadow-xl transition-all"
+                  className="group rounded-2xl border border-slate-200/80 bg-white overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:border-[#7C3AED]/45 hover:shadow-[0_16px_36px_-14px_rgba(109,40,217,0.22)] transition-all duration-300"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-xs font-bold text-[#6D28D9] uppercase tracking-wider">
+                    <div className="relative h-36 sm:h-40 overflow-hidden bg-[#FAF8FF]">
+                      <img
+                        src={PRODUCT_IMAGES[product.slug] || '/images/portfolio-showcase.jpg'}
+                        alt={product.name}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#6D28D9] shadow-sm">
                         {product.category}
                       </span>
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0B0F19]/85 text-cyan-300 backdrop-blur-sm">
                         {product.availability}
                       </span>
                     </div>
 
-                    <div className="rounded-2xl bg-gradient-to-br from-[#F8F7FF] via-[#EEF2FF] to-[#E0F2FE] h-40 flex flex-col items-center justify-center p-4 mb-5 border border-slate-100">
-                      <FiLayers className="w-9 h-9 text-[#6D28D9] mb-2" />
-                      <span className="text-xs text-slate-500 font-medium">
-                        Product Screenshot Preview
-                      </span>
+                    <div className="p-5 sm:p-6">
+                      <h3 className="text-xl font-bold text-[#0B0F19]">{product.name}</h3>
+                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                        {product.shortDescription}
+                      </p>
+
+                      <ul className="mt-4 space-y-2">
+                        {product.keyFeatures.map((feat) => (
+                          <li key={feat} className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
+                            <FiCheck className="w-4 h-4 text-[#6D28D9] shrink-0" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-
-                    <h3 className="text-xl font-bold text-[#0B0F19]">{product.name}</h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                      {product.shortDescription}
-                    </p>
-
-                    <ul className="mt-4 space-y-2">
-                      {product.keyFeatures.map((feat) => (
-                        <li key={feat} className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
-                          <FiCheck className="w-4 h-4 text-[#6D28D9] shrink-0" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                     <Link
                       to={`/products/${product.slug}`}
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-[#6D28D9] hover:gap-2.5 transition-all"
@@ -100,7 +103,7 @@ export function ProductsPage() {
                     </Link>
                     <Link
                       to="/request-demo"
-                      className="rounded-full bg-[#F8F7FF] border border-[#7C3AED]/20 px-4 py-1.5 text-xs font-semibold text-[#6D28D9] hover:bg-[#7C3AED]/10 transition-colors"
+                      className="rounded-full bg-[#EFEAFF] px-4 py-1.5 text-xs font-semibold text-[#6D28D9] hover:bg-[#7C3AED] hover:text-white transition-colors"
                     >
                       Request Demo
                     </Link>
@@ -109,7 +112,7 @@ export function ProductsPage() {
               ))}
             </div>
           ) : (
-            <div className="mt-10 rounded-3xl bg-[#F8F7FF] border border-dashed border-[#7C3AED]/30 p-10 sm:p-14 text-center max-w-2xl mx-auto">
+            <div className="mt-10 rounded-3xl bg-[#F8F7FF] border border-dashed border-[#7C3AED]/30 p-8 sm:p-12 text-center max-w-2xl mx-auto">
               <div className="mx-auto w-12 h-12 rounded-2xl bg-white text-[#6D28D9] shadow-sm flex items-center justify-center">
                 <FiPackage className="w-6 h-6" />
               </div>
