@@ -124,6 +124,32 @@ export const BLOG_POSTS = [
     ],
   },
   {
+    slug: 'designing-scalable-mobile-apps-for-business',
+    category: 'Mobile Apps',
+    title: 'Building Reliable Mobile Apps Around Real User Journeys',
+    excerpt: 'Key UX and engineering decisions for iOS and Android apps that stay fast, intuitive and easy to maintain.',
+    publishDate: 'December 2026',
+    author: 'Codivox Mobile Engineering Team',
+    content: [
+      'Successful mobile applications focus on the moments where users rely on speed and clarity—whether booking a service, checking an order status or approving an internal request on the move.',
+      'Before choosing native or cross-platform frameworks, defining offline behaviour, push notifications, role-based access and clean API contracts ensures the app remains responsive as user traffic grows.',
+      'At Codivox, we pair mobile UI/UX prototyping with structured backend integration so customer, partner and driver apps work together smoothly.',
+    ],
+  },
+  {
+    slug: 'scaling-omnichannel-ecommerce-operations',
+    category: 'E-commerce',
+    title: 'Connecting Storefronts, Inventory and Fulfilment in E-commerce',
+    excerpt: 'How structured product catalogues, checkout reliability and real-time stock visibility help online retail scale cleanly.',
+    publishDate: 'December 2026',
+    author: 'Codivox Commerce Team',
+    content: [
+      'An effective online store is more than an attractive product gallery. Smooth cart checkout, accurate inventory sync and clear post-order updates are what keep customers coming back.',
+      'Whether launching a direct-to-consumer storefront, quick commerce operation or multi-vendor marketplace, aligning catalogue structure with warehouse or store fulfilment workflows prevents overselling and dispatch delays.',
+      'Connecting payment gateways, shipping partners and operational dashboards gives retail teams a unified view of orders from click to delivery.',
+    ],
+  },
+  {
     slug: 'custom-solution-vs-ready-made-software',
     category: 'Product & Startup Insights',
     title: 'Custom Technology vs. Ready-Made Software: Choosing the Right Fit',
@@ -146,6 +172,19 @@ export const BLOG_POSTS = [
     content: [
       'Effective automation rarely means replacing human judgement across an entire organisation. The highest-impact workflows eliminate repetitive hand-offs—like routing enquiries, syncing CRM updates and triggering approval alerts.',
       'When introducing AI-assisted steps such as summarisation or ticket classification, building explicit review and approval checkpoints keeps accuracy and accountability intact.',
+    ],
+  },
+  {
+    slug: 'aligning-seo-and-digital-marketing-with-product-growth',
+    category: 'Digital Marketing',
+    title: 'Aligning Technical SEO and Digital Campaigns With Product Growth',
+    excerpt: 'Why fast websites, clear service messaging and structured analytics turn search and campaign traffic into qualified enquiries.',
+    publishDate: 'December 2026',
+    author: 'Codivox Growth Team',
+    content: [
+      'Digital marketing delivers stronger returns when campaigns point to fast, well-structured pages that clearly explain how your product or service solves a real business problem.',
+      'Combining technical SEO fundamentals—clean page structure, mobile responsiveness and search-ready metadata—with targeted landing pages helps businesses build steady organic visibility alongside paid outreach.',
+      'Tracking enquiry conversion quality rather than raw clicks alone enables teams to refine messaging and focus budget on the channels that drive real conversations.',
     ],
   },
 ];

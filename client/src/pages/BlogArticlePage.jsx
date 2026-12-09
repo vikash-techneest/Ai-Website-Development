@@ -14,7 +14,7 @@ export function BlogArticlePage() {
     return <NotFoundPage />;
   }
 
-  const related = BLOG_POSTS.filter((p) => p.slug !== slug);
+  const related = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 2);
 
   return (
     <div>

@@ -52,6 +52,9 @@ export const PORTFOLIO_IMAGES = {
 
 export const BLOG_IMAGES = {
   'planning-custom-software-around-workflows': '/images/blog-insights.jpg',
+  'designing-scalable-mobile-apps-for-business': '/images/srv-mobile-app.jpg',
+  'scaling-omnichannel-ecommerce-operations': '/images/sol-ecommerce.jpg',
   'custom-solution-vs-ready-made-software': '/images/blog-architecture.jpg',
   'practical-business-automation-with-human-oversight': '/images/blog-automation.jpg',
+  'aligning-seo-and-digital-marketing-with-product-growth': '/images/service-growth.jpg',
 };
