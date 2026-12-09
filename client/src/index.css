@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-brand-navy: #0B0F19;
+  --color-brand-purple: #6D28D9;
+  --color-brand-violet: #7C3AED;
+  --color-brand-blue: #2563EB;
+  --color-brand-cyan: #0EA5E9;
+  --color-brand-surface: #F8F7FF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    font-family: var(--font-sans);
+    color: #0B0F19;
+    background-color: #ffffff;
+    overflow-x: clip;
+    overscroll-behavior-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Codivox Brand Gradients & Tech Grid Utilities */
+.bg-codivox-gradient {
+  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 50%, #0EA5E9 100%);
+}
+
+.bg-codivox-mesh {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(79, 70, 229, 0.08) 0%, transparent 45%);
+}
+
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.text-codivox-gradient {
+  background: linear-gradient(90deg, #6D28D9 0%, #3B82F6 55%, #0EA5E9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatDelayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(7px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 6s ease-in-out infinite;
+}
