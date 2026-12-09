@@ -22,6 +22,11 @@ import {
   PROJECT_CATEGORIES,
   TIMELINE_PRESETS,
 } from './projectConfig';
+import {
+  TEN_DIGIT_PHONE_ATTRS,
+  isValidTenDigitPhone,
+  sanitizePhoneInput,
+} from '../../utils/phoneValidation';
 
 const INITIAL_FORM_DATA = {
   fullName: '',
@@ -63,7 +68,10 @@ export function ProjectBriefForm() {
     } else if (type === 'file') {
       setFormData((prev) => ({ ...prev, fileName: files?.[0]?.name || '' }));
     } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
+      setFormData((prev) => ({
+        ...prev,
+        [name]: name === 'phone' ? sanitizePhoneInput(value) : value,
+      }));
     }
   };
 
@@ -96,6 +104,7 @@ export function ProjectBriefForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isValidTenDigitPhone(formData.phone)) return;
     setSubmitted(true);
   };
 
@@ -413,14 +422,19 @@ export function ProjectBriefForm() {
               <FiPhone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="phone"
-                type="tel"
+                {...TEN_DIGIT_PHONE_ATTRS}
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+91 98765 43210"
+                placeholder="10-digit mobile number"
                 className="w-full rounded-xl border border-slate-200 pl-10 pr-4 py-2.5 sm:py-3 text-sm focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 outline-none"
               />
             </div>
+            {formData.phone.length > 0 && formData.phone.length < 10 && (
+              <p className="mt-1 text-xs text-amber-600">
+                Please enter a 10-digit number ({formData.phone.length}/10)
+              </p>
+            )}
           </div>
 
           <div>

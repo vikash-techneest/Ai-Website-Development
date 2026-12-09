@@ -79,6 +79,41 @@ export const PRODUCTS_LIST = [
     ],
   },
   {
+    slug: 'codivox-commerce-suite',
+    name: 'Codivox CartFlow',
+    category: 'Commerce',
+    availability: 'Pilot / Coming Soon',
+    tagline: 'Unified digital storefront, inventory and order fulfilment for modern retail and quick commerce.',
+    shortDescription:
+      'Ready-made commerce platform for online stores, multi-vendor catalogues, cart checkout and fast local delivery.',
+    description:
+      'Designed for retail brands, local stores and marketplace operators seeking an organised platform covering product catalogues, customer checkout, inventory tracking and fulfilment coordination.',
+    keyFeatures: [
+      'Storefront & product catalogue builder',
+      'Real-time inventory & order workflows',
+      'Checkout, payments & fulfilment sync',
+    ],
+    overview:
+      'Codivox CartFlow brings online shopping, store inventory management and order dispatch together in one cohesive platform. Currently in Pilot / Coming Soon stage.',
+    detailedFeatures: [
+      { title: 'Storefront & Catalogue', description: 'Organise categories, product variants, pricing rules and responsive shopping journeys across devices.' },
+      { title: 'Inventory & Fulfilment', description: 'Track stock availability across locations, manage picking and packing, and update order status.' },
+      { title: 'Admin & Vendor Controls', description: 'Manage stores, vendors, promotions, tax configurations and commercial reports from one dashboard.' },
+    ],
+    modules: [
+      { role: 'Customer Storefront / App', capabilities: 'Browse catalogues, filter products, apply offers, check out and track order delivery.' },
+      { role: 'Store / Vendor Portal', capabilities: 'Manage product listings, stock levels, incoming orders and dispatch readiness.' },
+      { role: 'Admin Dashboard', capabilities: 'Oversee stores, vendors, categories, payment gateways and platform analytics.' },
+    ],
+    deployment:
+      'Cloud hosting, custom domain setup, payment gateway approvals and shipping or local delivery integrations are confirmed during onboarding.',
+    pricing: 'CONTACT US FOR PRICING — Subscription, multi-vendor licence or custom deployment options are shared after demo review.',
+    faqs: [
+      { q: 'Does Codivox CartFlow support both single stores and multi-vendor marketplaces?', a: 'Yes, single-brand storefronts and multi-vendor models can be configured based on your business requirements.' },
+      { q: 'Can we connect our preferred payment and shipping partners?', a: 'Supported payment gateways and logistics APIs can be integrated subject to provider approval and regional availability.' },
+    ],
+  },
+  {
     slug: 'codivox-workforce-hrms',
     name: 'Codivox TeamPulse',
     category: 'Workforce Management',
@@ -111,6 +146,41 @@ export const PRODUCTS_LIST = [
     faqs: [
       { q: 'Does it handle regional payroll compliance automatically?', a: 'Payroll compliance and calculations must be scoped and validated separately based on your jurisdiction.' },
       { q: 'Can approval hierarchies be customised?', a: 'Yes, approval workflows can be configured around your company structure.' },
+    ],
+  },
+  {
+    slug: 'codivox-customer-crm',
+    name: 'Codivox ClientSync',
+    category: 'Customer Management',
+    availability: 'Pilot / Coming Soon',
+    tagline: 'Centralised lead capture, sales pipelines and customer relationship tracking in one workspace.',
+    shortDescription:
+      'Structured CRM platform for managing enquiries, deal stages, follow-ups and customer interaction history.',
+    description:
+      'Built for growing sales and service teams looking to replace scattered spreadsheets and missed follow-ups with a clear, collaborative customer management workspace.',
+    keyFeatures: [
+      'Lead capture & pipeline stages',
+      'Follow-up tasks & activity timeline',
+      'Customer records & team reporting',
+    ],
+    overview:
+      'Codivox ClientSync keeps incoming leads, deal progress, customer conversations and follow-up reminders organised in one place. Currently in Pilot / Coming Soon stage.',
+    detailedFeatures: [
+      { title: 'Lead & Pipeline Tracking', description: 'Capture enquiries from web forms and campaigns, then move deals across configurable pipeline stages.' },
+      { title: 'Unified Customer Records', description: 'Keep contact details, notes, documents and interaction history accessible to authorised team members.' },
+      { title: 'Tasks, Reminders & Insights', description: 'Schedule calls and follow-ups while monitoring pipeline activity and conversion performance.' },
+    ],
+    modules: [
+      { role: 'Sales & Account Workspace', capabilities: 'Manage assigned leads, update deal stages, log calls and track follow-up tasks.' },
+      { role: 'Manager Insights', capabilities: 'Monitor team pipeline health, lead sources, stage progress and activity summaries.' },
+      { role: 'Admin Configuration', capabilities: 'Customise pipeline stages, lead fields, role permissions and integration webhooks.' },
+    ],
+    deployment:
+      'Available for cloud deployment with role-based permissions, custom pipeline fields and website enquiry integrations confirmed during onboarding.',
+    pricing: 'CONTACT US FOR PRICING — Per-user subscription or enterprise licence options are shared after demo review.',
+    faqs: [
+      { q: 'Can we customise the deal pipeline stages and lead fields?', a: 'Yes, pipeline stages, lead sources and custom attributes can be tailored to match your sales process.' },
+      { q: 'Does Codivox ClientSync connect with website enquiry forms?', a: 'Website forms, email notifications and supported third-party tools can be integrated based on your scope.' },
     ],
   },
 ];

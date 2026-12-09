@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { FiCheckCircle, FiSend } from 'react-icons/fi';
 import { PageHero } from '../components/PageHero';
 import { PRODUCTS_LIST } from '../data/productsData';
+import {
+  TEN_DIGIT_PHONE_ATTRS,
+  isValidTenDigitPhone,
+  sanitizePhoneInput,
+} from '../utils/phoneValidation';
 
 export function RequestDemoPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -18,11 +23,16 @@ export function RequestDemoPage() {
   });
 
   const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === 'phone' ? sanitizePhoneInput(value) : value,
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isValidTenDigitPhone(formData.phone, { required: true })) return;
     setSubmitted(true);
   };
 
@@ -70,7 +80,12 @@ export function RequestDemoPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label className="block text-sm font-semibold text-slate-800 mb-1.5">Phone / WhatsApp *</label>
-                  <input required type="tel" name="phone" value={formData.phone} onChange={handleChange} className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 outline-none" />
+                  <input required {...TEN_DIGIT_PHONE_ATTRS} name="phone" value={formData.phone} onChange={handleChange} placeholder="10-digit mobile number" className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 outline-none" />
+                  {formData.phone.length > 0 && formData.phone.length < 10 && (
+                    <p className="mt-1 text-xs text-amber-600">
+                      Please enter a 10-digit number ({formData.phone.length}/10)
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-slate-800 mb-1.5">Company Name</label>

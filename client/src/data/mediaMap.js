@@ -25,7 +25,9 @@ export const SERVICE_IMAGES = {
 export const PRODUCT_IMAGES = {
   'codivox-mobility-suite': '/images/prod-rideflow.jpg',
   'codivox-food-delivery-hub': '/images/prod-bitehub.jpg',
+  'codivox-commerce-suite': '/images/prod-cartflow.jpg',
   'codivox-workforce-hrms': '/images/prod-teampulse.jpg',
+  'codivox-customer-crm': '/images/prod-clientsync.jpg',
 };
 
 export const INDUSTRY_IMAGES = {
@@ -41,7 +43,10 @@ export const INDUSTRY_IMAGES = {
 
 export const PORTFOLIO_IMAGES = {
   'mobility-platform-blueprint': '/images/portfolio-showcase.jpg',
+  'enterprise-web-portal': '/images/work-web-portal.jpg',
   'commerce-storefront-portal': '/images/work-commerce-portal.jpg',
+  'custom-erp-workforce-hub': '/images/work-business-software.jpg',
+  'modular-product-design-system': '/images/work-uiux-design.jpg',
   'business-workflow-automation-suite': '/images/work-automation-suite.jpg',
 };
 

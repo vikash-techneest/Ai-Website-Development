@@ -6,6 +6,8 @@ import { PORTFOLIO_IMAGES } from '../../data/mediaMap';
 import { SectionHeading } from '../SectionHeading';
 
 export function FeaturedWorkSection() {
+  const featuredProjects = PORTFOLIO_PROJECTS.slice(0, 3);
+
   return (
     <section className="py-5 sm:py-8 bg-white">
       <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
@@ -27,13 +29,15 @@ export function FeaturedWorkSection() {
         </div>
 
         <div className="mt-4 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-          {PORTFOLIO_PROJECTS.map((project, idx) => (
+          {featuredProjects.map((project, idx) => (
             <div
               key={project.slug}
               data-aos="fade-up"
               data-aos-delay={idx * 70}
               className={`group rounded-2xl border border-slate-200/80 bg-white overflow-hidden hover:-translate-y-1 hover:shadow-[0_14px_32px_-12px_rgba(109,40,217,0.2)] hover:border-[#7C3AED]/40 transition-all duration-300 flex flex-col justify-between ${
-                idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''
+                idx === featuredProjects.length - 1 && featuredProjects.length % 2 === 1
+                  ? 'sm:col-span-2 lg:col-span-1'
+                  : ''
               }`}
             >
               <div>

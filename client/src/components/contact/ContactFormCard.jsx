@@ -2,6 +2,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiSend } from 'react-icons/fi';
 import { ENQUIRY_TYPES } from './contactConfig';
+import {
+  TEN_DIGIT_PHONE_ATTRS,
+  isValidTenDigitPhone,
+  sanitizePhoneInput,
+} from '../../utils/phoneValidation';
 
 export function ContactFormCard() {
   const navigate = useNavigate();
@@ -17,11 +22,16 @@ export function ContactFormCard() {
   });
 
   const handleChange = (e) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === 'phone' ? sanitizePhoneInput(value) : value,
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isValidTenDigitPhone(formData.phone)) return;
     navigate('/thank-you');
   };
 
@@ -65,13 +75,18 @@ export function ContactFormCard() {
           <div>
             <label className="block text-sm font-semibold text-slate-800 mb-1.5">Phone / WhatsApp</label>
             <input
-              type="tel"
+              {...TEN_DIGIT_PHONE_ATTRS}
               name="phone"
               value={formData.phone}
               onChange={handleChange}
               className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 outline-none"
-              placeholder="+91 ..."
+              placeholder="10-digit mobile number"
             />
+            {formData.phone.length > 0 && formData.phone.length < 10 && (
+              <p className="mt-1 text-xs text-amber-600">
+                Please enter a 10-digit number ({formData.phone.length}/10)
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-sm font-semibold text-slate-800 mb-1.5">Company Name</label>

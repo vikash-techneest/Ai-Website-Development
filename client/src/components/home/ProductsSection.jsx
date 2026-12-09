@@ -6,6 +6,8 @@ import { PRODUCT_IMAGES } from '../../data/mediaMap';
 import { SectionHeading } from '../SectionHeading';
 
 export function ProductsSection() {
+  const featuredProducts = PRODUCTS_LIST.slice(0, 3);
+
   return (
     <section className="py-5 sm:py-8 bg-[#F8F7FF] relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-codivox-mesh opacity-70" aria-hidden="true" />
@@ -28,13 +30,15 @@ export function ProductsSection() {
         </div>
 
         <div className="mt-4 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-          {PRODUCTS_LIST.map((product, idx) => (
+          {featuredProducts.map((product, idx) => (
             <div
               key={product.slug}
               data-aos="zoom-in-up"
               data-aos-delay={idx * 70}
               className={`group rounded-2xl bg-white border border-slate-200/80 overflow-hidden flex flex-col justify-between shadow-sm hover:-translate-y-1 hover:border-[#7C3AED]/45 hover:shadow-[0_16px_36px_-14px_rgba(109,40,217,0.22)] transition-all duration-300 ${
-                idx === 2 ? 'sm:col-span-2 lg:col-span-1' : ''
+                idx === featuredProducts.length - 1 && featuredProducts.length % 2 === 1
+                  ? 'sm:col-span-2 lg:col-span-1'
+                  : ''
               }`}
             >
               <div>

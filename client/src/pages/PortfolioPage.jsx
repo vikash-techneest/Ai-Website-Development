@@ -54,7 +54,7 @@ export function PortfolioPage() {
                 <div
                   key={project.slug}
                   data-aos="fade-up"
-                  data-aos-delay={idx * 80}
+                  data-aos-delay={(idx % 3) * 80}
                   className="group rounded-2xl sm:rounded-3xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:shadow-xl transition-all"
                 >
                   <div>
