@@ -102,7 +102,7 @@ export function ProjectSidebar() {
         <div className="relative space-y-3 sm:space-y-4">
           <div className="hidden lg:block rounded-xl overflow-hidden border border-white/10">
             <img
-              src="/images/home-faq.jpg"
+              src="/images/sidebar-consultation.jpg"
               alt="Codivox engineering consultation team"
               className="w-full h-36 object-cover"
             />

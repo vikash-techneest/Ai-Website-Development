@@ -5,7 +5,7 @@ import { HOME_DATA } from '../../data/homeData';
 export function TestimonialsSection() {
   return (
     <section className="py-5 sm:py-8 bg-[#F8F7FF]">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+      <div className="site-container">
         <div
           data-aos="fade-up"
           className="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-8 items-center rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-6 lg:p-8 shadow-sm"

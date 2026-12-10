@@ -18,7 +18,7 @@ export function StartProjectPage() {
         heading="Tell Us What You Want to Build."
         description="Share your idea, business challenge or project requirements. Our team will review your enquiry and get in touch to discuss the next steps."
         breadcrumbs={[{ label: 'Start a Project' }]}
-        image="/images/service-development.jpg"
+        image="/images/hero-start-project.jpg"
         imageAlt="Start your software project with Codivox"
         hideImageOnMobile
       />
@@ -48,7 +48,7 @@ export function StartProjectPage() {
         </div>
 
         {/* Tablet & Desktop clean grid */}
-        <div className="hidden sm:block mx-auto max-w-[1400px] px-5 lg:px-8">
+        <div className="hidden sm:block site-container" data-aos="fade-up">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {QUICK_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
@@ -75,7 +75,7 @@ export function StartProjectPage() {
 
       {/* Main 12-Column Interactive Project Workspace */}
       <section className="py-4 sm:py-8 bg-white">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 items-start">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 items-start">
           <ProjectBriefForm />
           <ProjectSidebar />
         </div>

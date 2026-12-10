@@ -19,14 +19,14 @@ export function LegalPage({ pageKey }) {
         breadcrumbs={[{ label: 'Legal' }, { label: page.heading }]}
       />
 
-      <section className="py-8 sm:py-14 bg-white">
-        <div className="mx-auto max-w-4xl px-3 sm:px-5 lg:px-6 space-y-5 sm:space-y-6">
+      <section className="py-6 sm:py-10 bg-white">
+        <div className="site-container grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {page.sections.map((sec, idx) => (
-            <div key={sec.title} data-aos="fade-up" className="rounded-2xl border border-slate-200/80 bg-[#F8F7FF]/40 p-5 sm:p-7">
-              <h2 className="text-xl font-bold text-[#0B0F19]">
+            <div key={sec.title} data-aos="fade-up" data-aos-delay={(idx % 2) * 70} className="rounded-2xl border border-slate-200/80 bg-[#F8F7FF]/40 p-4 sm:p-6">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0B0F19]">
                 {idx + 1}. {sec.title}
               </h2>
-              <p className="mt-3 text-slate-600 leading-relaxed">{sec.content}</p>
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">{sec.content}</p>
             </div>
           ))}
         </div>

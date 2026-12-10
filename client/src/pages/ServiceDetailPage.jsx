@@ -31,25 +31,31 @@ export function ServiceDetailPage() {
       />
 
       <section className="py-6 sm:py-9 bg-white">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+        <div className="site-container">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {service.capabilities.map((cap, idx) => (
               <div
                 key={cap.title}
                 data-aos="fade-up"
                 data-aos-delay={(idx % 3) * 70}
-                className="group rounded-2xl border border-slate-200/80 bg-gradient-to-br from-[#FAF8FF]/70 via-white to-white p-4 sm:p-5 hover:-translate-y-1 hover:bg-white hover:border-[#7C3AED]/45 hover:shadow-[0_14px_32px_-12px_rgba(109,40,217,0.2)] transition-all duration-300"
+                className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-gradient-to-br from-[#FAF8FF]/70 via-white to-white p-5 sm:p-6 hover:-translate-y-1.5 hover:bg-white hover:border-[#7C3AED]/45 hover:shadow-[0_18px_36px_-14px_rgba(109,40,217,0.22)] transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-codivox-gradient text-white flex items-center justify-center shadow-md shadow-[#6D28D9]/20">
-                    {idx === 0 ? <ServiceIcon className="w-5 h-5" /> : <FiCheckCircle className="w-5 h-5" />}
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-codivox-gradient text-white flex items-center justify-center shadow-md shadow-[#6D28D9]/20">
+                      {idx === 0 ? <ServiceIcon className="w-5 h-5" /> : <FiCheckCircle className="w-5 h-5" />}
+                    </div>
+                    <span className="text-xs font-bold text-slate-300 group-hover:text-[#7C3AED]/60 transition-colors">0{idx + 1}</span>
                   </div>
-                  <span className="text-xs font-bold text-slate-400">0{idx + 1}</span>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-[#0B0F19] group-hover:text-[#6D28D9] transition-colors">{cap.title}</h2>
+                  <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {cap.description}
+                  </p>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#0B0F19]">{cap.title}</h2>
-                <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {cap.description}
-                </p>
+                <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
+                  <span>{service.eyebrow}</span>
+                  <span className="h-1.5 w-8 rounded-full bg-[#EFEAFF] group-hover:bg-codivox-gradient transition-colors" />
+                </div>
               </div>
             ))}
           </div>

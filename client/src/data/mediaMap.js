@@ -30,6 +30,14 @@ export const PRODUCT_IMAGES = {
   'codivox-customer-crm': '/images/prod-clientsync.jpg',
 };
 
+export const PRODUCT_PREVIEW_IMAGES = {
+  'codivox-mobility-suite': '/images/solution-mobility.jpg',
+  'codivox-food-delivery-hub': '/images/solution-commerce.jpg',
+  'codivox-commerce-suite': '/images/sol-ecommerce.jpg',
+  'codivox-workforce-hrms': '/images/sol-hrms.jpg',
+  'codivox-customer-crm': '/images/solution-software.jpg',
+};
+
 export const INDUSTRY_IMAGES = {
   'Transportation & Mobility': '/images/ind-transportation.jpg',
   'Food & Restaurant': '/images/ind-food.jpg',
@@ -50,11 +58,15 @@ export const PORTFOLIO_IMAGES = {
   'business-workflow-automation-suite': '/images/work-automation-suite.jpg',
 };
 
+export const CASE_STUDY_IMAGES = {
+  'connected-food-ordering-workflow': '/images/cs-food-ordering.jpg',
+};
+
 export const BLOG_IMAGES = {
   'planning-custom-software-around-workflows': '/images/blog-insights.jpg',
-  'designing-scalable-mobile-apps-for-business': '/images/srv-mobile-app.jpg',
-  'scaling-omnichannel-ecommerce-operations': '/images/sol-ecommerce.jpg',
+  'designing-scalable-mobile-apps-for-business': '/images/blog-mobile-apps.jpg',
+  'scaling-omnichannel-ecommerce-operations': '/images/blog-ecommerce.jpg',
   'custom-solution-vs-ready-made-software': '/images/blog-architecture.jpg',
   'practical-business-automation-with-human-oversight': '/images/blog-automation.jpg',
-  'aligning-seo-and-digital-marketing-with-product-growth': '/images/service-growth.jpg',
+  'aligning-seo-and-digital-marketing-with-product-growth': '/images/blog-seo-growth.jpg',
 };

@@ -4,7 +4,7 @@ import { HOME_DATA } from '../../data/homeData';
 export function IntroSection() {
   return (
     <section className="py-5 sm:py-8 bg-white border-t border-slate-100">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+      <div className="site-container">
         <div
           data-aos="fade-up"
           className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#FAF8FF] via-white to-[#F4F2FF] border border-slate-200/80 p-3.5 sm:p-5 lg:p-7 shadow-sm hover:shadow-md transition-shadow"

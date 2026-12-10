@@ -44,13 +44,13 @@ export function ProductSupportPage() {
         heading="We're Here to Help."
         description="Need assistance with a Codivox software product? Share your product and issue details so our team can direct your request."
         breadcrumbs={[{ label: 'Products', path: '/products' }, { label: 'Product Support' }]}
-        image="/images/srv-maintenance.jpg"
+        image="/images/hero-support.jpg"
         imageAlt="Codivox product support team"
       />
 
-      <section className="py-8 sm:py-14 bg-white">
-        <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          <form onSubmit={handleSubmit} data-aos="fade-up" className="lg:col-span-8 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-5 sm:p-9 shadow-sm space-y-5">
+      <section className="py-6 sm:py-10 bg-white">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7">
+          <form onSubmit={handleSubmit} data-aos="fade-up" className="lg:col-span-8 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 lg:p-8 shadow-sm space-y-4 sm:space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
               <div>
                 <label className="block text-sm font-semibold text-slate-800 mb-1.5">Name *</label>
@@ -128,7 +128,7 @@ export function ProductSupportPage() {
               <h2 className="text-lg font-bold text-[#0B0F19]">Support Information</h2>
               <p className="mt-3 text-sm text-slate-600 leading-relaxed">
                 For product assistance, use the support form or contact{' '}
-                <span className="font-semibold text-[#0B0F19]">{SITE_CONFIG.contact.supportEmail}</span>.
+                <span className="font-semibold text-[#0B0F19] break-all">{SITE_CONFIG.contact.supportEmail}</span>.
                 Support availability and response times are subject to the applicable product support terms.
               </p>
             </div>

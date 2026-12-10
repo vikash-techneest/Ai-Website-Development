@@ -66,7 +66,7 @@ export function HeroDeviceVisual() {
         </div>
 
         {/* Main 3D Layered Laptop Frame */}
-        <div className="relative z-10 mr-5 sm:mx-5 [transform:translateZ(12px)]">
+        <div className="relative z-10 mr-5 sm:mr-10 sm:ml-4 [transform:translateZ(12px)]">
           {/* 3D Depth Thickness Bevel */}
           <div className="rounded-xl sm:rounded-2xl bg-[#0B0F19] p-1.5 sm:p-2.5 shadow-[0_24px_55px_-14px_rgba(91,33,182,0.45)] border border-slate-700/80 border-b-4 border-b-slate-900 ring-1 ring-white/10">
             <div className="flex items-center justify-between px-2.5 sm:px-3 py-1.5 border-b border-slate-800/90">
@@ -105,7 +105,7 @@ export function HeroDeviceVisual() {
                 </div>
               </div>
 
-              <div className="col-span-12 sm:col-span-8 font-mono text-[10px] sm:text-[11px] leading-relaxed text-slate-300 space-y-1 pr-[102px] sm:pr-0">
+              <div className="col-span-12 sm:col-span-8 font-mono text-[10px] sm:text-[11px] leading-relaxed text-slate-300 space-y-1 pr-[96px] sm:pr-[124px] lg:pr-[110px]">
                 <p className="truncate">
                   <span className="text-purple-400">const</span>{' '}
                   <span className="text-cyan-300">codivoxSolution</span> ={' '}

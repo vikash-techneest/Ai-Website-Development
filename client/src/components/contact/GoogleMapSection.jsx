@@ -14,7 +14,7 @@ export function GoogleMapSection() {
 
   return (
     <section className="border-t border-slate-100 bg-[#F8F7FF] py-6 sm:py-9">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+      <div className="site-container">
         <div
           data-aos="fade-up"
           className="overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-[#6D28D9]/10"

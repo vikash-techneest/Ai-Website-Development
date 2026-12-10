@@ -34,10 +34,14 @@ function ScrollToTopAndAOS() {
 
   useEffect(() => {
     AOS.init({
-      duration: 650,
+      duration: 700,
       easing: 'ease-out-cubic',
-      once: true,
-      offset: 16,
+      once: false,
+      mirror: true,
+      offset: 70,
+      throttleDelay: 30,
+      debounceDelay: 50,
+      anchorPlacement: 'top-bottom',
     });
   }, []);
 
@@ -77,13 +81,14 @@ function ScrollToTopAndAOS() {
         rafId = null;
         return;
       }
-      currentY += diff * 0.14;
+      currentY += diff * 0.11;
       window.scrollTo({ top: currentY, behavior: 'instant' });
       rafId = requestAnimationFrame(animate);
     };
 
     const onWheel = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (hasScrollableParent(e.target)) return;
       e.preventDefault();
 
@@ -121,10 +126,16 @@ function ScrollToTopAndAOS() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    const timer = setTimeout(() => {
-      AOS.refresh();
+    const timer1 = setTimeout(() => {
+      AOS.refreshHard();
     }, 50);
-    return () => clearTimeout(timer);
+    const timer2 = setTimeout(() => {
+      AOS.refresh();
+    }, 260);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
   }, [pathname]);
 
   return null;

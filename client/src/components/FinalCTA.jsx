@@ -11,10 +11,10 @@ export function FinalCTA({
 }) {
   return (
     <section className="py-5 sm:py-8 bg-white">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+      <div className="site-container">
         <div
           data-aos="zoom-in-up"
-          className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0F0B29] via-[#15123B] to-[#0B0F19] px-4 py-6 sm:px-10 sm:py-10 text-center shadow-xl ring-1 ring-white/10 border border-[#7C3AED]/25"
+          className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#0F0B29] via-[#15123B] to-[#0B0F19] px-4 py-6 sm:px-8 sm:py-10 text-center shadow-xl ring-1 ring-white/10 border border-[#7C3AED]/25"
         >
           <div
             className="pointer-events-none absolute -top-20 -left-20 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-[#7C3AED]/35 blur-3xl"

@@ -88,7 +88,7 @@ function DropdownItemRow({ item, onSelect }) {
 export function ServicesMegaMenu({ isOpen, services = [], solutions = [], onClose }) {
   return (
     <div
-      className={`absolute left-1/2 -translate-x-1/2 top-full pt-2.5 z-50 w-[780px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`absolute lg:left-0 lg:translate-x-0 xl:left-1/2 xl:-translate-x-1/2 top-full pt-2.5 z-50 w-[min(780px,calc(100vw-2rem))] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isOpen
           ? 'opacity-100 translate-y-0 visible pointer-events-auto'
           : 'opacity-0 translate-y-2 invisible pointer-events-none'
@@ -143,7 +143,7 @@ export function ServicesMegaMenu({ isOpen, services = [], solutions = [], onClos
 export function CompactNavDropdown({ isOpen, title, items = [], onClose }) {
   return (
     <div
-      className={`absolute left-0 top-full pt-2.5 z-50 w-[330px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`absolute left-0 top-full pt-2.5 z-50 w-[min(330px,calc(100vw-2rem))] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isOpen
           ? 'opacity-100 translate-y-0 visible pointer-events-auto'
           : 'opacity-0 translate-y-2 invisible pointer-events-none'

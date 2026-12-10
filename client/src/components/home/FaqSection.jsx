@@ -8,7 +8,7 @@ export function FaqSection() {
 
   return (
     <section className="py-5 sm:py-8 bg-white">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8">
+      <div className="site-container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-7 lg:gap-10 items-start">
           {/* Left Column: Heading + Quick Help Card (Full-width mobile, 5-col on tablet & desktop) */}
           <div className="md:col-span-5 md:sticky md:top-24" data-aos="fade-up">

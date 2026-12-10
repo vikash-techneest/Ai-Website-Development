@@ -38,7 +38,7 @@ export function ContactFormCard() {
   return (
     <div
       data-aos="fade-up"
-      className="lg:col-span-7 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm"
+      className="lg:col-span-7 rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 lg:p-8 shadow-sm"
     >
       <h2 className="text-2xl font-extrabold text-[#0B0F19]">Send Us an Enquiry</h2>
       <p className="mt-1.5 text-sm text-slate-600">Tell Us About Your Requirement.</p>

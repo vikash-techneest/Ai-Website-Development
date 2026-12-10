@@ -15,17 +15,38 @@ export function Footer() {
   const [openSection, setOpenSection] = useState('Company');
 
   const socialLinks = [
-    { name: 'LinkedIn', href: SITE_CONFIG.social.linkedin, Icon: FaLinkedinIn },
-    { name: 'Instagram', href: SITE_CONFIG.social.instagram, Icon: FaInstagram },
-    { name: 'Facebook', href: SITE_CONFIG.social.facebook, Icon: FaFacebookF },
-    { name: 'YouTube', href: SITE_CONFIG.social.youtube, Icon: FaYoutube },
+    {
+      name: 'LinkedIn',
+      href: SITE_CONFIG.social.linkedin,
+      Icon: FaLinkedinIn,
+      hoverClass: 'hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:shadow-[0_6px_18px_-4px_rgba(10,102,194,0.55)]',
+    },
+    {
+      name: 'Instagram',
+      href: SITE_CONFIG.social.instagram,
+      Icon: FaInstagram,
+      hoverClass:
+        'hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent hover:shadow-[0_6px_18px_-4px_rgba(221,42,123,0.55)]',
+    },
+    {
+      name: 'Facebook',
+      href: SITE_CONFIG.social.facebook,
+      Icon: FaFacebookF,
+      hoverClass: 'hover:bg-[#1877F2] hover:border-[#1877F2] hover:shadow-[0_6px_18px_-4px_rgba(24,119,242,0.55)]',
+    },
+    {
+      name: 'YouTube',
+      href: SITE_CONFIG.social.youtube,
+      Icon: FaYoutube,
+      hoverClass: 'hover:bg-[#FF0000] hover:border-[#FF0000] hover:shadow-[0_6px_18px_-4px_rgba(255,0,0,0.55)]',
+    },
   ];
 
   return (
     <footer className="bg-[#0B0F19] text-slate-300 border-t border-slate-800">
-      <div className="mx-auto max-w-[1400px] px-3 sm:px-5 lg:px-8 py-8 sm:py-12">
+      <div className="site-container py-8 sm:py-12">
         <div className="grid grid-cols-1 gap-7 lg:gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 space-y-4" data-aos="fade-up">
             <div className="flex flex-col items-start gap-2.5">
               <BrandLogo variant="dark" />
               <p className="text-[11px] font-semibold uppercase tracking-widest text-cyan-400">
@@ -45,7 +66,7 @@ export function Footer() {
                     href={item.href}
                     aria-label={item.name}
                     title={item.name}
-                    className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:bg-codivox-gradient hover:text-white hover:border-transparent transition-all"
+                    className={`w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white hover:-translate-y-0.5 transition-all duration-200 ${item.hoverClass}`}
                   >
                     <SocialIcon className="w-4 h-4" />
                   </a>
@@ -106,7 +127,7 @@ export function Footer() {
             })}
           </div>
 
-          <div className="hidden sm:grid lg:col-span-8 sm:grid-cols-3 md:grid-cols-5 gap-6 lg:gap-6">
+          <div className="hidden sm:grid lg:col-span-8 sm:grid-cols-3 lg:grid-cols-5 gap-6" data-aos="fade-up" data-aos-delay="80">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
                 <h3 className="text-sm font-bold text-white tracking-wide mb-3.5">
