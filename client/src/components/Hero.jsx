@@ -86,7 +86,7 @@ export default function Hero({ onEnrollClick }) {
         {/* Grid — Changed to items-center on desktop to balance heights */}
         <div className="grid items-start gap-7 sm:gap-8 lg:grid-cols-12 lg:items-center lg:gap-8">
 
-          {/* ==================== LEFT COLUMN ==================== */}
+          {/* ==================== LEFT COLUMN*/}
           <div data-aos="fade-up" className="lg:col-span-7 min-w-0">
             <div className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1.5 rounded-full border border-[#0057FF]/20 bg-white/90 px-3 py-1.5 shadow-sm backdrop-blur sm:gap-2.5 sm:px-4 sm:py-2">
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-cool text-white sm:h-6 sm:w-6">
