@@ -15,7 +15,11 @@ import {
 } from 'react-icons/lu';
 import { RiOpenaiFill, RiSparkling2Fill } from 'react-icons/ri';
 import { SiGithub, SiVercel } from 'react-icons/si';
-import { COURSE_HIGHLIGHTS, COURSE_INFO } from '../data/courseData';
+import {
+  COURSE_HIGHLIGHTS,
+  COURSE_INFO,
+  CURRICULUM_SUMMARY,
+} from '../data/courseData';
 import techneestLogo from '../assets/techneest-logo.jpg';
 
 export function PricingSection({ onEnrollClick }) {
@@ -79,9 +83,11 @@ export function PricingSection({ onEnrollClick }) {
               <div className="mt-5 grid grid-cols-3 gap-2.5 border-y border-white/10 py-4 text-center">
                 <div>
                   <p className="font-display text-lg font-extrabold text-[#00D4FF]">
-                    10
+                    {CURRICULUM_SUMMARY.totalModules}
                   </p>
-                  <p className="text-[11px] text-white/65">Modules</p>
+                  <p className="text-[11px] text-white/65">
+                    Modules ({CURRICULUM_SUMMARY.totalLectures} Lectures)
+                  </p>
                 </div>
                 <div className="border-x border-white/10">
                   <p className="font-display text-lg font-extrabold text-[#FFB800]">

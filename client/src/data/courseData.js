@@ -112,65 +112,45 @@ export const TOOLS_COVERED = [
   },
 ];
 
+export const CURRICULUM_SUMMARY = {
+  totalModules: 5,
+  totalLectures: 10,
+};
+
 export const LEARNING_MODULES = [
   {
     number: '01',
-    title: 'Understanding AI Website Development',
-    stage: 'Foundation',
+    title: 'Introduction & Development Fundamentals',
+    stage: 'Fundamentals',
+    lectures: 3,
     iconKey: 'brain',
   },
   {
     number: '02',
-    title: 'Website planning and project requirements',
-    stage: 'Planning',
+    title: 'Website Planning & AI Development Setup',
+    stage: 'Planning & AI',
+    lectures: 2,
     iconKey: 'clipboard',
   },
   {
     number: '03',
-    title: 'Using ChatGPT for website planning and prompting',
-    stage: 'Prompting',
-    iconKey: 'prompt',
-  },
-  {
-    number: '04',
-    title: 'Working with Google Antigravity AI Agent',
-    stage: 'AI Agent',
-    iconKey: 'agent',
-  },
-  {
-    number: '05',
-    title: 'Creating websites using AI',
-    stage: 'Building',
-    iconKey: 'layout',
-  },
-  {
-    number: '06',
-    title: 'Understanding website design and functionality',
-    stage: 'UI & UX',
+    title: 'Frontend Development & UI Customization',
+    stage: 'Frontend & UI',
+    lectures: 1,
     iconKey: 'palette',
   },
   {
-    number: '07',
-    title: 'Making changes and improvements using AI',
-    stage: 'Iteration',
-    iconKey: 'sliders',
+    number: '04',
+    title: 'Backend Development & Third-Party Integrations',
+    stage: 'Backend & APIs',
+    lectures: 2,
+    iconKey: 'server',
   },
   {
-    number: '08',
-    title: 'Testing and debugging websites',
-    stage: 'Quality',
-    iconKey: 'bug',
-  },
-  {
-    number: '09',
-    title: 'Managing projects using GitHub',
-    stage: 'Version Control',
-    iconKey: 'git',
-  },
-  {
-    number: '10',
-    title: 'Deploying websites using Vercel',
-    stage: 'Go Live',
+    number: '05',
+    title: 'Git, Deployment & Server Hosting',
+    stage: 'Git & Hosting',
+    lectures: 2,
     iconKey: 'rocket',
   },
 ];
