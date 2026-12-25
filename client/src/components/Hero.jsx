@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   LuArrowRight,
   LuCheck,
@@ -61,6 +61,15 @@ const TRUST_STATS = [
 ];
 
 export default function Hero({ onEnrollClick }) {
+  const [activeBadgeIndex, setActiveBadgeIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveBadgeIndex((prev) => (prev + 1) % QUICK_BADGES.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section
       id="top"
@@ -123,11 +132,64 @@ export default function Hero({ onEnrollClick }) {
             </p>
 
             <div className="mt-5 sm:mt-6">
-              <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+              {/* Mobile: Sleek full-width highlight bar matching CTA width */}
+              <div
+                className="sm:hidden"
+                aria-live="polite"
+              >
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#0057FF]/18 bg-white/95 px-3 py-2.5 shadow-sm shadow-[#0057FF]/8 backdrop-blur">
+                  <div className="grid min-w-0 flex-1 items-center">
+                    {QUICK_BADGES.map((item, idx) => {
+                      const isActive = idx === activeBadgeIndex;
+                      return (
+                        <div
+                          key={item}
+                          aria-hidden={!isActive}
+                          className={`col-start-1 row-start-1 flex min-w-0 items-center gap-2.5 transition-all duration-500 ease-out ${
+                            isActive
+                              ? 'translate-y-0 opacity-100'
+                              : 'pointer-events-none translate-y-1 opacity-0'
+                          }`}
+                        >
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-cool text-white shadow-xs">
+                            <LuCheck className="h-3.5 w-3.5 stroke-[3]" />
+                          </span>
+                          <span className="truncate text-xs font-bold text-[#0B1026]">
+                            {item}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Interactive progress indicator pills */}
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {QUICK_BADGES.map((item, idx) => {
+                      const isActive = idx === activeBadgeIndex;
+                      return (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => setActiveBadgeIndex(idx)}
+                          aria-label={`Show highlight: ${item}`}
+                          className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                            isActive
+                              ? 'w-5 bg-gradient-to-r from-[#00D4FF] to-[#0057FF]'
+                              : 'w-1.5 bg-[#0B1026]/15 hover:bg-[#0B1026]/30'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Tablet/Desktop: All badges visible */}
+              <ul className="hidden sm:flex sm:flex-wrap sm:gap-2">
                 {QUICK_BADGES.map((item) => (
                   <li
                     key={item}
-                    className="inline-flex shrink-0 snap-start items-center gap-1.5 rounded-xl border border-[#0B1026]/10 bg-white/90 px-2.5 py-1.5 text-[11px] font-semibold text-[#0B1026]/85 shadow-xs sm:gap-2 sm:px-3 sm:py-2 sm:text-xs"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#0B1026]/10 bg-white/90 px-3 py-2 text-xs font-semibold text-[#0B1026]/85 shadow-xs"
                   >
                     <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#00D4FF]/20 text-[#0057FF]">
                       <LuCheck className="h-2.5 w-2.5 stroke-[3]" />
