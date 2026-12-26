@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   LuArrowRight,
   LuCircleCheck,
@@ -20,9 +20,14 @@ import {
   COURSE_INFO,
   CURRICULUM_SUMMARY,
 } from '../data/courseData';
+import {
+  API_BASE_URL,
+  TARGET_COURSE_ID,
+  isSafeCheckoutRedirect,
+} from '../config/checkoutConfig';
 import techneestLogo from '../assets/techneest-logo.jpg';
 
-export function PricingSection({ onEnrollClick }) {
+export function PricingSection({ onEnrollClick, priceLabel = COURSE_INFO.price }) {
   return (
     <section id="pricing" className="bg-mesh-light py-8 sm:py-12">
       <div className="mx-auto w-full max-w-[1480px] px-3 sm:px-5 lg:px-6">
@@ -66,7 +71,7 @@ export function PricingSection({ onEnrollClick }) {
 
               <div className="mt-6 flex items-baseline gap-2">
                 <span className="font-display text-5xl font-extrabold tracking-tight text-white sm:text-6xl">
-                  {COURSE_INFO.price}
+                  {priceLabel}
                 </span>
                 <span className="text-sm font-semibold text-white/60">
                   / full course
@@ -111,7 +116,7 @@ export function PricingSection({ onEnrollClick }) {
                 className="btn-3d-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-bold text-white"
               >
                 <LuRocket className="h-5 w-5" />
-                <span>Enroll Now for {COURSE_INFO.price}</span>
+                <span>Enroll Now for {priceLabel}</span>
                 <LuArrowRight className="h-4 w-4" />
               </button>
               <p className="mt-3 text-center text-xs text-white/55">
@@ -211,7 +216,7 @@ const FOOTER_TOOLS = [
   { name: 'Vercel', role: 'Live Deployment', icon: SiVercel },
 ];
 
-export function Footer({ onEnrollClick }) {
+export function Footer({ onEnrollClick, priceLabel = COURSE_INFO.price }) {
   return (
     <footer className="relative overflow-hidden bg-[#0B1026] text-white">
       {/* Top gradient accent border */}
@@ -251,7 +256,7 @@ export function Footer({ onEnrollClick }) {
                 className="btn-3d-primary inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold text-white sm:w-auto sm:gap-2 sm:rounded-2xl sm:px-6 sm:py-3.5 sm:text-sm lg:text-base"
               >
                 <LuRocket className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-                <span>Enroll • {COURSE_INFO.price}</span>
+                <span>Enroll • {priceLabel}</span>
               </button>
               <a
                 href="#curriculum"
@@ -363,7 +368,7 @@ export function Footer({ onEnrollClick }) {
                 </p>
                 <div className="mt-0.5 flex items-baseline gap-2 lg:mt-1 lg:block">
                   <p className="font-display text-2xl font-extrabold text-white sm:text-3xl">
-                    {COURSE_INFO.price}
+                    {priceLabel}
                   </p>
                   <p className="flex items-center gap-1 text-[11px] text-[#00D4FF] sm:text-xs lg:mt-2">
                     <LuGlobe className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
@@ -383,16 +388,13 @@ export function Footer({ onEnrollClick }) {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-[11px] text-white/55 sm:mt-8 sm:pt-5 sm:text-xs">
+        <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-4 text-[11px] text-white/55 sm:mt-8 sm:flex-row sm:items-center sm:gap-3 sm:pt-5 sm:text-xs">
           <p>
-            © {new Date().getFullYear()} {COURSE_INFO.provider}. All rights
-            reserved.
+            © {new Date().getFullYear()} {COURSE_INFO.provider}. All rights reserved.
           </p>
 
-          <span className="inline-flex items-center gap-1.5 text-white/65">
-            Built with{' '}
-            <LuHeart className="h-3.5 w-3.5 fill-[#FF007A] text-[#FF007A]" />{' '}
-            for aspiring AI builders
+          <span className="inline-flex items-center gap-2 pr-10 text-white/65 sm:pr-18">
+            Transforming Ideas into Digital Experiences
           </span>
         </div>
       </div>
@@ -400,8 +402,29 @@ export function Footer({ onEnrollClick }) {
   );
 }
 
-export function EnrollModal({ isOpen, onClose }) {
-  const [submitted, setSubmitted] = useState(false);
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function cleanPhoneDigits(value) {
+  let digits = String(value || '').replace(/[^\d]/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.slice(1);
+  }
+  return digits;
+}
+
+export function EnrollModal({
+  isOpen,
+  onClose,
+  courseMeta = { priceLabel: COURSE_INFO.price, available: true, error: '' },
+}) {
+  const [step, setStep] = useState('details'); // 'details' | 'otp' | 'redirecting'
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [infoMsg, setInfoMsg] = useState('');
+  const [otp, setOtp] = useState('');
+  const [resendCooldown, setResendCooldown] = useState(0);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -409,21 +432,159 @@ export function EnrollModal({ isOpen, onClose }) {
     background: 'Beginner / Non-IT',
   });
 
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = setTimeout(() => setResendCooldown((prev) => prev - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendCooldown]);
+
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
+  const priceLabel = courseMeta?.priceLabel || COURSE_INFO.price;
+  const courseUnavailable = courseMeta?.available === false;
+
+  const validateDetails = () => {
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim().toLowerCase();
+    const phoneDigits = cleanPhoneDigits(formData.phone);
+
+    if (trimmedName.length < 2) {
+      return 'Please enter your full name (at least 2 characters).';
+    }
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      return 'Please enter a valid email address.';
+    }
+    if (!/^\d{10,15}$/.test(phoneDigits)) {
+      return 'Please enter a valid 10-digit mobile number.';
+    }
+    return '';
   };
 
-  const handleResetAndClose = () => {
-    setSubmitted(false);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      background: 'Beginner / Non-IT',
-    });
+  const handleCheckoutRedirect = (redirectUrl) => {
+    if (!isSafeCheckoutRedirect(redirectUrl)) {
+      setErrorMsg('Received an invalid checkout redirect URL. Please try again.');
+      setStep('details');
+      return;
+    }
+    setStep('redirecting');
+    setInfoMsg('Verified! Taking you to TechNeest Academy checkout...');
+    window.location.assign(redirectUrl);
+  };
+
+  const sendOtpRequest = async () => {
+    if (loading) return;
+    setErrorMsg('');
+    setInfoMsg('');
+
+    if (courseUnavailable) {
+      setErrorMsg(courseMeta.error || 'This course is currently unavailable.');
+      return;
+    }
+
+    const validationError = validateDetails();
+    if (validationError) {
+      setErrorMsg(validationError);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/landing/checkout`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim().toLowerCase(),
+          phone: cleanPhoneDigits(formData.phone),
+          background: formData.background,
+          courseId: TARGET_COURSE_ID,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) {
+        if (data.retryAfterSeconds) {
+          setResendCooldown(Number(data.retryAfterSeconds));
+        }
+        setErrorMsg(
+          data.message || 'Unable to process checkout. Please try again.'
+        );
+        return;
+      }
+
+      if (data.verified && data.redirectUrl) {
+        handleCheckoutRedirect(data.redirectUrl);
+        return;
+      }
+
+      setStep('otp');
+      setOtp('');
+      setResendCooldown(30);
+      setInfoMsg(
+        data.message || `We sent a 6-digit verification code to ${formData.email.trim()}.`
+      );
+    } catch {
+      setErrorMsg(
+        'Network error while connecting to TechNeest Academy. Please check your connection and retry.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDetailsSubmit = async (e) => {
+    e.preventDefault();
+    await sendOtpRequest();
+  };
+
+  const handleVerifyOtpSubmit = async (e) => {
+    e.preventDefault();
+    if (loading) return;
+    setErrorMsg('');
+
+    const cleanedOtp = otp.replace(/\D/g, '');
+    if (!/^\d{6}$/.test(cleanedOtp)) {
+      setErrorMsg('Please enter the 6-digit OTP sent to your email.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/landing/checkout/verify-otp`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: formData.email.trim().toLowerCase(),
+            otp: cleanedOtp,
+            courseId: TARGET_COURSE_ID,
+          }),
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success || !data.redirectUrl) {
+        setErrorMsg(data.message || 'Invalid or expired OTP. Please try again.');
+        return;
+      }
+
+      handleCheckoutRedirect(data.redirectUrl);
+    } catch {
+      setErrorMsg(
+        'Network error during verification. Your details are preserved—please retry.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleClose = () => {
+    if (loading || step === 'redirecting') return;
+    setErrorMsg('');
+    setInfoMsg('');
     onClose();
   };
 
@@ -434,40 +595,26 @@ export function EnrollModal({ isOpen, onClose }) {
 
         <button
           type="button"
-          onClick={handleResetAndClose}
+          onClick={handleClose}
+          disabled={loading || step === 'redirecting'}
           aria-label="Close enrollment modal"
-          className="btn-3d-white absolute right-4 top-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#0B1026]/80 hover:text-[#0B1026]"
+          className="btn-3d-white absolute right-4 top-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#0B1026]/80 hover:text-[#0B1026] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <LuX className="h-5 w-5" />
         </button>
 
-        {submitted ? (
-          <div className="py-6 text-center">
+        {step === 'redirecting' ? (
+          <div className="py-8 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-cool text-white shadow-lg">
               <LuShieldCheck className="h-7 w-7" />
             </div>
             <h3 className="mt-4 font-display text-2xl font-bold text-[#0B1026]">
-              Seat Reserved!
+              Verified! Redirecting...
             </h3>
             <p className="mt-2 text-sm text-[#0B1026]/70">
-              Thank you,{' '}
-              <strong className="text-[#0B1026]">{formData.name}</strong>! Our
-              team at{' '}
-              <strong className="text-[#0057FF]">
-                {COURSE_INFO.provider}
-              </strong>{' '}
-              will contact you at{' '}
-              <strong className="text-[#0B1026]">{formData.email}</strong> with
-              next steps for the {COURSE_INFO.name} batch ({COURSE_INFO.price}
-              ).
+              {infoMsg || 'Opening TechNeest Academy payment gateway...'}
             </p>
-            <button
-              type="button"
-              onClick={handleResetAndClose}
-              className="btn-3d-primary mt-6 w-full cursor-pointer rounded-xl py-3 text-sm font-bold text-white"
-            >
-              Back to Course Page
-            </button>
+            <div className="mx-auto mt-5 h-6 w-6 animate-spin rounded-full border-2 border-[#0057FF]/25 border-t-[#0057FF]" />
           </div>
         ) : (
           <>
@@ -479,101 +626,204 @@ export function EnrollModal({ isOpen, onClose }) {
               />
               <div>
                 <h3 className="font-display text-lg font-bold text-[#0B1026] sm:text-xl">
-                  Enroll in {COURSE_INFO.name}
+                  {step === 'otp'
+                    ? 'Verify Your Email OTP'
+                    : `Enroll in ${COURSE_INFO.name}`}
                 </h3>
                 <p className="text-xs font-semibold text-[#0057FF]">
-                  {COURSE_INFO.provider} • Course Fee: {COURSE_INFO.price}
+                  {COURSE_INFO.provider} • Course Fee: {priceLabel}
                 </p>
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
-                  Full Name
-                </label>
-                <div className="relative">
-                  <LuUser className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B1026]/40" />
+            {(courseUnavailable || errorMsg) && (
+              <div
+                role="alert"
+                className="mt-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700"
+              >
+                {errorMsg || courseMeta.error}
+              </div>
+            )}
+
+            {infoMsg && !errorMsg && (
+              <div className="mt-4 rounded-xl border border-[#0057FF]/20 bg-[#F0F6FF] px-3.5 py-2.5 text-xs font-semibold text-[#0057FF]">
+                {infoMsg}
+              </div>
+            )}
+
+            {step === 'details' ? (
+              <form onSubmit={handleDetailsSubmit} className="mt-5 space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
+                    Full Name
+                  </label>
+                  <div className="relative">
+                    <LuUser className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B1026]/40" />
+                    <input
+                      required
+                      type="text"
+                      disabled={loading}
+                      value={formData.name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
+                      placeholder="Enter your full name"
+                      className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] py-2.5 pl-10 pr-3 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none disabled:opacity-60"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <LuMail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B1026]/40" />
+                    <input
+                      required
+                      type="email"
+                      disabled={loading}
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] py-2.5 pl-10 pr-3 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none disabled:opacity-60"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
+                    Phone / WhatsApp
+                  </label>
+                  <div className="relative">
+                    <LuPhone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B1026]/40" />
+                    <input
+                      required
+                      type="tel"
+                      disabled={loading}
+                      value={formData.phone}
+                      onChange={(e) =>
+                        setFormData({ ...formData, phone: e.target.value })
+                      }
+                      placeholder="+91 98765 43210"
+                      className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] py-2.5 pl-10 pr-3 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none disabled:opacity-60"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
+                    Your Background
+                  </label>
+                  <select
+                    disabled={loading}
+                    value={formData.background}
+                    onChange={(e) =>
+                      setFormData({ ...formData, background: e.target.value })
+                    }
+                    className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none disabled:opacity-60"
+                  >
+                    <option>IT Student</option>
+                    <option>Non-IT Student</option>
+                    <option>College Student</option>
+                    <option>Business Owner</option>
+                    <option>Freelancer</option>
+                    <option>Working Professional</option>
+                    <option>Beginner / Non-IT</option>
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading || courseUnavailable}
+                  className="btn-3d-primary mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                      <span>Sending Verification OTP...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Proceed to Checkout ({priceLabel})</span>
+                      <LuArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
+              </form>
+            ) : (
+              <form onSubmit={handleVerifyOtpSubmit} className="mt-5 space-y-4">
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label className="text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
+                      6-Digit Email OTP
+                    </label>
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={() => {
+                        setStep('details');
+                        setErrorMsg('');
+                        setInfoMsg('');
+                      }}
+                      className="cursor-pointer text-xs font-bold text-[#0057FF] hover:underline disabled:opacity-50"
+                    >
+                      Edit details
+                    </button>
+                  </div>
                   <input
                     required
                     type="text"
-                    value={formData.name}
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    disabled={loading}
+                    value={otp}
                     onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
+                      setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))
                     }
-                    placeholder="Enter your full name"
-                    className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] py-2.5 pl-10 pr-3 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none"
+                    placeholder="Enter 6-digit OTP"
+                    className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.4em] text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none disabled:opacity-60"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <LuMail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B1026]/40" />
-                  <input
-                    required
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] py-2.5 pl-10 pr-3 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
-                  Phone / WhatsApp
-                </label>
-                <div className="relative">
-                  <LuPhone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0B1026]/40" />
-                  <input
-                    required
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    placeholder="+91 98765 43210"
-                    className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] py-2.5 pl-10 pr-3 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#0B1026]/70">
-                  Your Background
-                </label>
-                <select
-                  value={formData.background}
-                  onChange={(e) =>
-                    setFormData({ ...formData, background: e.target.value })
-                  }
-                  className="w-full rounded-xl border border-[#0B1026]/15 bg-[#F8FAFF] px-3.5 py-2.5 text-sm text-[#0B1026] focus:border-[#0057FF] focus:bg-white focus:outline-none"
+                <button
+                  type="submit"
+                  disabled={loading || otp.length !== 6}
+                  className="btn-3d-primary flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <option>IT Student</option>
-                  <option>Non-IT Student</option>
-                  <option>College Student</option>
-                  <option>Business Owner</option>
-                  <option>Freelancer</option>
-                  <option>Working Professional</option>
-                  <option>Beginner / Non-IT</option>
-                </select>
-              </div>
+                  {loading ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                      <span>Verifying &amp; Opening Checkout...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Verify OTP &amp; Pay ({priceLabel})</span>
+                      <LuArrowRight className="h-4 w-4" />
+                    </>
+                  )}
+                </button>
 
-              <button
-                type="submit"
-                className="btn-3d-primary mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white"
-              >
-                <span>Confirm Enrollment ({COURSE_INFO.price})</span>
-                <LuArrowRight className="h-4 w-4" />
-              </button>
-            </form>
+                <div className="flex items-center justify-between pt-1 text-xs">
+                  <span className="text-[#0B1026]/60">
+                    Didn&apos;t receive the code?
+                  </span>
+                  <button
+                    type="button"
+                    disabled={loading || resendCooldown > 0}
+                    onClick={sendOtpRequest}
+                    className="cursor-pointer font-bold text-[#0057FF] hover:underline disabled:cursor-not-allowed disabled:text-[#0B1026]/40"
+                  >
+                    {resendCooldown > 0
+                      ? `Resend OTP in ${resendCooldown}s`
+                      : 'Resend OTP'}
+                  </button>
+                </div>
+              </form>
+            )}
           </>
         )}
       </div>

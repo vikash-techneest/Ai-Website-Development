@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { label: 'Pricing', href: '#pricing' },
 ];
 
-export default function Navbar({ onEnrollClick }) {
+export default function Navbar({ onEnrollClick, priceLabel = '₹999' }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -56,7 +56,7 @@ export default function Navbar({ onEnrollClick }) {
             onClick={onEnrollClick}
             className="btn-3d-primary hidden cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white sm:inline-flex"
           >
-            <span>Enroll • ₹999</span>
+            <span>Enroll • {priceLabel}</span>
             <LuArrowRight className="h-4 w-4" />
           </button>
 
@@ -93,7 +93,7 @@ export default function Navbar({ onEnrollClick }) {
               }}
               className="btn-3d-primary mt-1 inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white"
             >
-              <span>Enroll Now — ₹999</span>
+              <span>Enroll Now — {priceLabel}</span>
               <LuArrowRight className="h-4 w-4" />
             </button>
           </div>

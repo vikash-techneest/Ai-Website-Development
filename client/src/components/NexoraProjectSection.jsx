@@ -129,7 +129,7 @@ export default function NexoraProjectSection() {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#00D4FF] sm:h-3 sm:w-3" />
                 </div>
                 <div className="min-w-0 flex-1 truncate rounded-lg bg-white/8 px-2.5 py-1 text-center font-mono text-[10px] text-white/70 sm:flex-none sm:px-3 sm:text-[11px]">
-                  https://nexora-store.vercel.app
+                  https://nexora-omega-jade.vercel.app/
                 </div>
                 <div className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#0057FF] px-2.5 py-1 text-xs font-bold">
                   <LuShoppingCart className="h-3.5 w-3.5" />

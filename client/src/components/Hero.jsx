@@ -60,7 +60,7 @@ const TRUST_STATS = [
   { icon: LuShieldCheck, value: '100%', label: 'Practical' },
 ];
 
-export default function Hero({ onEnrollClick }) {
+export default function Hero({ onEnrollClick, priceLabel = COURSE_INFO.price }) {
   const [activeBadgeIndex, setActiveBadgeIndex] = useState(0);
 
   useEffect(() => {
@@ -207,7 +207,7 @@ export default function Hero({ onEnrollClick }) {
                 className="btn-3d-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold text-white sm:w-auto sm:gap-2.5 sm:px-7 sm:py-4 sm:text-base"
               >
                 <LuRocket className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-                <span>Enroll Now for {COURSE_INFO.price}</span>
+                <span>Enroll Now for {priceLabel}</span>
                 <LuArrowRight className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
               </button>
 
@@ -267,7 +267,7 @@ export default function Hero({ onEnrollClick }) {
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#FFB800]/15 px-2.5 py-1 text-[10px] font-bold text-[#FF6B00] sm:text-xs">
                   <LuZap className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                  ₹999 Only
+                  {priceLabel} Only
                 </span>
               </div>
 

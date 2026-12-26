@@ -30,7 +30,7 @@ const AUDIENCE_ICONS = {
   compass: LuCompass,
 };
 
-export default function AboutAndAudience() {
+export default function AboutAndAudience({ priceLabel = '₹999' }) {
   return (
     <>
       {/* About & Highlights */}
@@ -173,7 +173,7 @@ export default function AboutAndAudience() {
                 href="#pricing"
                 className="btn-3d-warm mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-[11px] font-bold text-white sm:mt-5 sm:py-2.5 sm:text-xs"
               >
-                <span>Start • ₹999</span>
+                <span>Start • {priceLabel}</span>
                 <LuArrowRight className="h-3.5 w-3.5 shrink-0" />
               </a>
             </div>
