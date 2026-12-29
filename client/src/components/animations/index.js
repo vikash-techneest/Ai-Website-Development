@@ -1,0 +1,14 @@
+export * from './motionConfig';
+export { default as SmoothScroll } from './SmoothScroll';
+export { default as ScrollProgress } from './ScrollProgress';
+export { default as FadeIn } from './FadeIn';
+export { default as ScrollReveal } from './ScrollReveal';
+export { default as TextReveal } from './TextReveal';
+export { StaggerContainer, StaggerItem } from './StaggerContainer';
+export { default as AnimatedCounter } from './AnimatedCounter';
+export { default as MagneticButton } from './MagneticButton';
+export { default as FloatingElement } from './FloatingElement';
+export { default as TiltCard } from './TiltCard';
+export { default as SpotlightCard } from './SpotlightCard';
+export { default as Marquee } from './Marquee';
+export { default as ParallaxImage } from './ParallaxImage';

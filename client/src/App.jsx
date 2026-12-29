@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { MotionConfig } from 'framer-motion';
+import { SmoothScroll } from './components/animations';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutAndAudience from './components/AboutAndAudience';
 import ToolsCovered from './components/ToolsCovered';
+import PromptToSiteDemo from './components/PromptToSiteDemo';
 import CurriculumSection from './components/CurriculumSection';
 import NexoraProjectSection from './components/NexoraProjectSection';
+import FaqSection from './components/FaqSection';
 import {
   EnrollModal,
   Footer,
@@ -23,15 +25,6 @@ export default function App() {
     available: true,
     error: '',
   });
-
-  useEffect(() => {
-    AOS.init({
-      duration: 650,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 50,
-    });
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -74,35 +67,47 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip font-sans text-[#0B1026]">
-      <Navbar
-        onEnrollClick={() => setEnrollOpen(true)}
-        priceLabel={courseMeta.priceLabel}
-      />
-      <main className="pt-[68px]">
-        <Hero
-          onEnrollClick={() => setEnrollOpen(true)}
-          priceLabel={courseMeta.priceLabel}
-        />
-        <AboutAndAudience priceLabel={courseMeta.priceLabel} />
-        <ToolsCovered />
-        <CurriculumSection />
-        <NexoraProjectSection />
-        <PricingSection
-          onEnrollClick={() => setEnrollOpen(true)}
-          priceLabel={courseMeta.priceLabel}
-        />
-      </main>
-      <Footer
-        onEnrollClick={() => setEnrollOpen(true)}
-        priceLabel={courseMeta.priceLabel}
-      />
-      <ScrollToTopButton />
-      <EnrollModal
-        isOpen={enrollOpen}
-        onClose={() => setEnrollOpen(false)}
-        courseMeta={courseMeta}
-      />
-    </div>
+    <MotionConfig reducedMotion="never">
+      <SmoothScroll paused={enrollOpen} navbarOffset={-74}>
+        <div className="min-h-screen overflow-x-clip font-sans text-[#0B1026]">
+          <Navbar
+            onEnrollClick={() => setEnrollOpen(true)}
+            priceLabel={courseMeta.priceLabel}
+          />
+          <main className="pt-[68px]">
+            <Hero
+              onEnrollClick={() => setEnrollOpen(true)}
+              priceLabel={courseMeta.priceLabel}
+            />
+            <AboutAndAudience priceLabel={courseMeta.priceLabel} />
+            <ToolsCovered />
+            <PromptToSiteDemo
+              onEnrollClick={() => setEnrollOpen(true)}
+              priceLabel={courseMeta.priceLabel}
+            />
+            <CurriculumSection />
+            <NexoraProjectSection />
+            <PricingSection
+              onEnrollClick={() => setEnrollOpen(true)}
+              priceLabel={courseMeta.priceLabel}
+            />
+            <FaqSection
+              onEnrollClick={() => setEnrollOpen(true)}
+              priceLabel={courseMeta.priceLabel}
+            />
+          </main>
+          <Footer
+            onEnrollClick={() => setEnrollOpen(true)}
+            priceLabel={courseMeta.priceLabel}
+          />
+          <ScrollToTopButton />
+          <EnrollModal
+            isOpen={enrollOpen}
+            onClose={() => setEnrollOpen(false)}
+            courseMeta={courseMeta}
+          />
+        </div>
+      </SmoothScroll>
+    </MotionConfig>
   );
 }

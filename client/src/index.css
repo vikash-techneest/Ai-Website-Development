@@ -35,10 +35,33 @@ html {
   scroll-padding-top: 76px;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 html,
 body {
   overflow-x: clip;
   max-width: 100%;
+}
+
+/* Visible accessible focus ring */
+:focus-visible {
+  outline: 2px solid #0057ff;
+  outline-offset: 2px;
 }
 
 @layer utilities {
@@ -54,6 +77,10 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .bg-shimmer-border {
+    background: linear-gradient(90deg, #00d4ff, #0057ff, #6a00f4, #ff007a, #ffb800, #00d4ff);
   }
 
   .bg-gradient-cool {
@@ -206,5 +233,67 @@ body {
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.25),
       0 1px 0 #002387;
+  }
+
+  /* Prevent CSS transform transition from fighting Framer Motion springs */
+  .magnetic-btn {
+    transition-property: box-shadow, filter, border-color, background-color, color !important;
+  }
+
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #00d4ff, #0057ff, #ff007a);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-shimmer-border {
+    animation-duration: 10s;
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
   }
 }
