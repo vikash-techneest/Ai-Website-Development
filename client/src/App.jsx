@@ -8,6 +8,7 @@ import ToolsCovered from './components/ToolsCovered';
 import PromptToSiteDemo from './components/PromptToSiteDemo';
 import CurriculumSection from './components/CurriculumSection';
 import NexoraProjectSection from './components/NexoraProjectSection';
+import TestimonialsSection from './components/TestimonialsSection';
 import FaqSection from './components/FaqSection';
 import {
   EnrollModal,
@@ -20,6 +21,7 @@ import { COURSE_INFO } from './data/courseData';
 
 export default function App() {
   const [enrollOpen, setEnrollOpen] = useState(false);
+  const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [courseMeta, setCourseMeta] = useState({
     priceLabel: COURSE_INFO.price,
     available: true,
@@ -68,7 +70,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="never">
-      <SmoothScroll paused={enrollOpen} navbarOffset={-74}>
+      <SmoothScroll paused={enrollOpen || videoModalOpen} navbarOffset={-74}>
         <div className="min-h-screen overflow-x-clip font-sans text-[#0B1026]">
           <Navbar
             onEnrollClick={() => setEnrollOpen(true)}
@@ -87,6 +89,11 @@ export default function App() {
             />
             <CurriculumSection />
             <NexoraProjectSection />
+            <TestimonialsSection
+              onEnrollClick={() => setEnrollOpen(true)}
+              priceLabel={courseMeta.priceLabel}
+              onModalChange={setVideoModalOpen}
+            />
             <PricingSection
               onEnrollClick={() => setEnrollOpen(true)}
               priceLabel={courseMeta.priceLabel}

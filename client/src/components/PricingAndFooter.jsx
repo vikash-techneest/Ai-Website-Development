@@ -467,6 +467,7 @@ export function Footer({ onEnrollClick, priceLabel = COURSE_INFO.price }) {
     { label: 'Tools Covered', href: '#tools' },
     { label: 'Curriculum', href: '#curriculum' },
     { label: 'NEXORA Project', href: '#project' },
+    { label: 'Video Stories', href: '#testimonials' },
     { label: `Pricing (${priceLabel})`, href: '#pricing' },
     { label: 'FAQ', href: '#faq' },
   ];

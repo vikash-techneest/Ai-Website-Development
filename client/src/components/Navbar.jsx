@@ -10,6 +10,7 @@ import {
   LuShoppingCart,
   LuSparkles,
   LuUsers,
+  LuVideo,
   LuWrench,
   LuX,
 } from 'react-icons/lu';
@@ -22,6 +23,7 @@ const NAV_LINKS = [
   { label: 'Tools', sub: '4 AI & dev tools', href: '#tools', id: 'tools', icon: LuWrench, accent: 'from-[#0057FF] to-[#6A00F4]' },
   { label: 'Curriculum', sub: '5 modules • 10 lec', href: '#curriculum', id: 'curriculum', icon: LuLayers, accent: 'from-[#6A00F4] to-[#FF007A]' },
   { label: 'NEXORA', sub: 'Precision Tech store', href: '#project', id: 'project', icon: LuShoppingCart, accent: 'from-[#00D4FF] to-[#6A00F4]' },
+  { label: 'Stories', sub: 'Video testimonials', href: '#testimonials', id: 'testimonials', icon: LuVideo, accent: 'from-[#FF007A] to-[#6A00F4]' },
   { label: 'Pricing', sub: 'Course fee', href: '#pricing', id: 'pricing', icon: LuIndianRupee, accent: 'from-[#FFB800] to-[#FF6B00]' },
 ];
 
@@ -290,9 +292,11 @@ export default function Navbar({ onEnrollClick, priceLabel = '₹999' }) {
               {/* Scrollable Middle Bento Navigation */}
               <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-3">
                 <div className="grid grid-cols-2 gap-2">
-                  {NAV_LINKS.map((link) => {
+                  {NAV_LINKS.map((link, idx) => {
                     const Icon = link.icon;
                     const isActive = activeId === link.id;
+                    const spanFull =
+                      NAV_LINKS.length % 2 === 1 && idx === NAV_LINKS.length - 1;
                     return (
                       <motion.a
                         key={link.href}
@@ -301,6 +305,8 @@ export default function Navbar({ onEnrollClick, priceLabel = '₹999' }) {
                         whileTap={{ scale: 0.96 }}
                         onClick={() => setMobileOpen(false)}
                         className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-2.5 transition-colors ${
+                          spanFull ? 'col-span-2' : ''
+                        } ${
                           isActive
                             ? 'border-[#00D4FF]/60 bg-white/14 shadow-lg shadow-[#00D4FF]/15'
                             : 'border-white/10 bg-white/5 hover:border-white/25 hover:bg-white/10'
